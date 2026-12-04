@@ -662,35 +662,6 @@
       flex-wrap: wrap;
     }
 
-    .group-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .student-row-btn {
-      width: 100%;
-      text-align: right;
-      padding: 14px 16px;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      background: white;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background 0.15s;
-    }
-
-    .student-row-btn:hover, .student-row-btn.selected {
-      background: var(--primary-light);
-    }
-
     .student-row-wrapper {
       display: flex;
       align-items: center;
@@ -900,7 +871,7 @@
     </div>
     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
       <span id="live-sync-badge" class="sync-badge" style="display: none;">تم الحفظ تلقائيًا ✓</span>
-      <span id="cloud-status" style="font-size: 0.78rem; color: #94a3b8;">جاري الاتصال بالسحابة...</span>
+      <span id="cloud-status" style="font-size: 0.78rem; color: #94a3b8;">جاري الاتصال بقاعدة البيانات...</span>
       <button class="teacher-trigger-btn" onclick="openPinModal()">📊 لوحة المعلم</button>
     </div>
   </div>
@@ -1353,19 +1324,25 @@
     </div>
   </div>
 
-  <!-- Firebase & Application Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Firebase Realtime Database SDK (Compat for standalone HTML on GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
-    // Initialize Firebase using environment config
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'rapid-dissolving-mawhiba';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAk-E7VTL24x1vl7FWwPRFPLErkEkBHWVE",
+      authDomain: "aaaa-de596.firebaseapp.com",
+      databaseURL: "https://aaaa-de596-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "aaaa-de596",
+      storageBucket: "aaaa-de596.firebasestorage.app",
+      messagingSenderId: "1900126037",
+      appId: "1:1900126037:web:658230e72b890fcc0b99dc",
+      measurementId: "G-CHSJLYMNBY"
+    };
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
+    let rtdb = null;
+    let studentsRef = null;
+    let pinRef = null;
     let allSubmissions = [];
     let selectedSubmissionId = null;
     let privacyMode = false;
@@ -1376,65 +1353,57 @@
     let groupFilter = 'all';
     let syncDebounceTimer = null;
 
-    async function initCloud() {
+    function initCloud() {
       const statusEl = document.getElementById('cloud-status');
-      if (!firebaseConfig) {
-        statusEl.textContent = 'وضع المعاينة المحلية';
-        return;
-      }
       try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        rtdb = firebase.database(app);
+        studentsRef = rtdb.ref('rapid_dissolving/students');
+        pinRef = rtdb.ref('rapid_dissolving/settings/teacher_pin');
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-          if (user) {
-            currentUser = user;
-            statusEl.textContent = '🟢 متصل بالسحابة';
-            await loadTeacherSettings();
-            listenToSubmissions();
+        rtdb.ref('.info/connected').on('value', (snap) => {
+          if (snap.val() === true) {
+            statusEl.textContent = '🟢 متصل بقاعدة البيانات';
+          } else {
+            statusEl.textContent = '⏳ إعادة الاتصال بالقاعدة...';
           }
         });
+
+        listenToTeacherPin();
+        listenToSubmissions();
       } catch (err) {
-        console.error("Firebase init error:", err);
-        statusEl.textContent = '⚠️ تعذر الاتصال بالسحابة';
+        console.error("Firebase Realtime DB init error:", err);
+        statusEl.textContent = '⚠️ تعذر الاتصال بقاعدة البيانات';
       }
     }
 
-    async function loadTeacherSettings() {
-      if (!db || !currentUser) return;
-      try {
-        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_settings', 'teacher_config');
-        const snap = await getDoc(settingsRef);
-        if (snap.exists() && snap.data().pin) {
-          teacherPin = String(snap.data().pin);
+    function listenToTeacherPin() {
+      if (!pinRef) return;
+      pinRef.on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (val !== null && val !== undefined && String(val).trim() !== '') {
+          teacherPin = String(val).trim();
         }
-      } catch (e) {
-        console.error("Load settings error:", e);
-      }
+      }, (error) => {
+        console.error("Read PIN error:", error);
+      });
     }
 
     function listenToSubmissions() {
-      if (!db || !currentUser) return;
-      // RULE 1: Strict public data path
-      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_submissions');
-      // RULE 2: Simple collection query without orderBy/limit; sort in memory
-      onSnapshot(colRef, (snapshot) => {
+      if (!studentsRef) return;
+      studentsRef.on('value', (snapshot) => {
         const list = [];
-        snapshot.forEach((docSnap) => {
-          list.push({ id: docSnap.id, ...docSnap.data() });
+        snapshot.forEach((childSnap) => {
+          const data = childSnap.val();
+          if (data && typeof data === 'object') {
+            list.push({ id: childSnap.key, ...data });
+          }
         });
         list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         allSubmissions = list;
         renderTeacherDashboard();
       }, (error) => {
-        console.error("Snapshot error:", error);
+        console.error("Realtime DB snapshot error:", error);
       });
     }
 
@@ -1460,21 +1429,18 @@
       if (!studentSession.name) return 0;
       if (studentSession.isCompleted) return 100;
 
-      let pct = 25; // Logged in with name & group number
+      let pct = 25;
 
-      // Stage 1: Hypothesis choice & reason (+25% total => up to 50%)
       const hypChoice = document.getElementById('hyp-choice')?.value || studentSession.hypothesisChoice;
       const hypReason = (document.getElementById('hyp-reason')?.value || studentSession.hypothesisReason || '').trim();
       if (hypChoice) pct += 15;
       if (hypReason.length >= 5) pct += 10;
 
-      // Stage 2: Trials recorded (+25% total => up to 75%)
       const tCount = studentSession.trials.length;
       if (tCount === 1) pct += 10;
       else if (tCount === 2) pct += 18;
       else if (tCount >= 3) pct += 25;
 
-      // Stage 3: Partial analytical answers before final submit (+15% total => up to 90%)
       const ind = document.getElementById('ans-ind')?.value || '';
       const dep = document.getElementById('ans-dep')?.value || '';
       const ctrl = document.getElementById('ans-ctrl')?.value || '';
@@ -1495,7 +1461,7 @@
       return 'المرحلة 1: الفحص المجهري والفرضية';
     }
 
-    // Real-time sync of student progress to Firestore
+    // Real-time sync of student progress to Realtime Database
     async function syncStudentProgress(immediate = false) {
       if (!studentSession.sessionId || !studentSession.name) return;
 
@@ -1549,9 +1515,8 @@
         };
 
         try {
-          if (db && currentUser) {
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_submissions', studentSession.sessionId);
-            await setDoc(docRef, payload, { merge: true });
+          if (studentsRef) {
+            await studentsRef.child(studentSession.sessionId).update(payload);
           } else {
             const existingIdx = allSubmissions.findIndex(s => s.id === studentSession.sessionId);
             if (existingIdx >= 0) {
@@ -1576,14 +1541,12 @@
       }
     }
 
-    // View Switcher
     function showView(viewId) {
       document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Mandatory Student Login -> Immediately creates record at 25%
     window.startLabSession = async function() {
       const nameVal = document.getElementById('student-name-input').value.trim();
       const groupVal = document.getElementById('student-group-input').value.trim();
@@ -1623,7 +1586,6 @@
       showView('view-lab');
     };
 
-    // Attach live listeners to all student inputs so progress updates continuously
     function attachLiveStudentListeners() {
       ['hyp-choice', 'ans-ind', 'ans-dep', 'ans-ctrl'].forEach(id => {
         const el = document.getElementById(id);
@@ -1635,7 +1597,6 @@
       });
     }
 
-    // Stage Navigation
     window.switchStage = function(num) {
       document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1673,7 +1634,6 @@
       switchStage(3);
     };
 
-    // Virtual Lab Simulation
     const simState = {
       size: 'coarse',
       temp: 'warm',
@@ -1820,7 +1780,6 @@
       syncStudentProgress(true);
     };
 
-    // Final Submission -> Sets completion to 100% (Green)
     window.submitStudentWork = async function() {
       const ind = document.getElementById('ans-ind').value;
       const dep = document.getElementById('ans-dep').value;
@@ -1858,7 +1817,6 @@
       }
     };
 
-    // Teacher PIN Modal & Dashboard
     window.openPinModal = function() {
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-error').style.display = 'none';
@@ -1919,12 +1877,11 @@
 
       try {
         teacherPin = p1;
-        if (db && currentUser) {
-          const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_settings', 'teacher_config');
-          await setDoc(settingsRef, { pin: p1, updatedAt: Date.now() }, { merge: true });
+        if (pinRef) {
+          await pinRef.set(p1);
         }
         closeChangePinModal();
-        showTeacherToast('تم تغيير رمز دخول لوحة المعلم وحفظه بنجاح.');
+        showTeacherToast('تم تغيير رمز دخول لوحة المعلم وحفظه في قاعدة البيانات بنجاح.');
       } catch (e) {
         console.error("Save PIN error:", e);
         errEl.style.display = 'block';
@@ -1987,7 +1944,6 @@
 
       updateGroupDropdown();
 
-      // Apply filters
       const filteredSubmissions = allSubmissions.filter(s => {
         const isDone = Boolean(s.isCompleted || Number(s.completionPercent) >= 100);
         if (statusFilter === 'completed' && !isDone) return false;
@@ -2109,9 +2065,8 @@
       btn.textContent = 'جاري الحفظ...';
 
       try {
-        if (db && currentUser && !targetEditId.startsWith('local-')) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_submissions', targetEditId);
-          await updateDoc(docRef, {
+        if (studentsRef) {
+          await studentsRef.child(targetEditId).update({
             studentName: newName,
             studentGroup: String(Number(newGroup))
           });
@@ -2140,7 +2095,7 @@
       if (!sub) return;
       targetDeleteId = id;
       const idx = allSubmissions.findIndex(s => s.id === id);
-      const safeLabel = privacyMode ? `طالب #${idx + 1} (${formatGroupLabel(sub.studentGroup)})` : sub.studentName;
+      const safeLabel = privacyMode ? `طالب #${idx + 1} (مجموعة ${sub.studentGroup || '—'})` : sub.studentName;
       document.getElementById('delete-confirm-text').innerHTML =
         `هل أنت متأكد من حذف سجل <strong>${escapeHtml(safeLabel)}</strong> نهائيًا من القائمة وقاعدة البيانات؟`;
       document.getElementById('delete-student-modal').classList.add('open');
@@ -2161,9 +2116,8 @@
         if (selectedSubmissionId === targetDeleteId) {
           selectedSubmissionId = null;
         }
-        if (db && currentUser && !targetDeleteId.startsWith('local-')) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rapid_dissolving_submissions', targetDeleteId);
-          await deleteDoc(docRef);
+        if (studentsRef) {
+          await studentsRef.child(targetDeleteId).remove();
         } else {
           allSubmissions = allSubmissions.filter(s => s.id !== targetDeleteId);
           renderTeacherDashboard();
@@ -2288,7 +2242,6 @@
       `;
     }
 
-    // Export CSV
     window.exportToCSV = function() {
       if (allSubmissions.length === 0) {
         showTeacherToast('لا توجد بيانات لتصديرها بعد.');
@@ -2316,14 +2269,13 @@
       showTeacherToast('تم تنزيل ملف النتائج بصيغة CSV بنجاح.');
     };
 
-    // Copy Report using document.execCommand('copy')
     window.copyReportToClipboard = function() {
       if (allSubmissions.length === 0) {
         showTeacherToast('لا توجد بيانات لنسخها بعد.');
         return;
       }
       const text = allSubmissions.map((s, idx) =>
-        `${idx + 1}. الطالب: ${s.studentName} (${s.studentGroup})\n` +
+        `${idx + 1}. الطالب: ${s.studentName} (مجموعة ${s.studentGroup || '—'})\n` +
         `   - الفرضية: ${s.hypothesisChoice}\n` +
         `   - أسرع زمن ذوبان: ${s.fastestTime} ثانية\n` +
         `   - المتغير المستقل: ${s.independentVar} | التابع: ${s.dependentVar}\n` +
@@ -2355,7 +2307,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Boot
     updateBeakerVisuals();
     attachLiveStudentListeners();
     initCloud();

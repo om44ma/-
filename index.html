@@ -1,2315 +1,2428 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مختبر الذوبان السريع — نشاط تفاعلي لطلاب موهبة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نشاط ٦: حفظ المشروبات على درجة الحرارة المناسبة</title>
   <style>
     :root {
-      --bg-main: #f8fafc;
-      --bg-card: #ffffff;
-      --primary: #0f766e;
-      --primary-light: #ccfbf1;
-      --primary-dark: #115e59;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --coffee: #4a2511;
+      --coffee-mid: #7c3f1d;
+      --accent: #0f766e;
+      --iced: #0284c7;
       --border: #e2e8f0;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --error: #b91c1c;
-      --error-bg: #fee2e2;
-      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 60px;
-    }
-
-    /* Top Student & Teacher Bar */
-    .top-bar {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.9rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    }
-
-    .student-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-    }
-
-    .student-badge span.tag {
-      background: var(--primary);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
-
-    .teacher-trigger-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .teacher-trigger-btn:hover {
-      background: rgba(251, 191, 36, 0.2);
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: white;
-      padding: 28px 20px 38px;
-      text-align: center;
-      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #3b1c0e, #6e3718);
+      color: #fff;
+      padding: 16px 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.12);
     }
 
-    .badge-top {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 1.02rem;
-      opacity: 0.92;
-      max-width: 700px;
+    .header-inner {
+      max-width: 1240px;
       margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.9; }
+
+    .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
     }
 
     .container {
-      max-width: 980px;
-      margin: 0 auto;
+      max-width: 1240px;
+      margin: 20px auto 60px;
       padding: 0 16px;
     }
 
-    /* Login Gate Screen */
-    .login-card {
-      max-width: 540px;
-      margin: -24px auto 24px;
-      background: var(--bg-card);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-      border: 1px solid var(--border);
-    }
-
-    .login-card h2 {
-      color: var(--primary-dark);
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      text-align: center;
-    }
-
-    .login-card p.sub {
-      color: var(--text-muted);
-      text-align: center;
-      font-size: 0.95rem;
-      margin-bottom: 22px;
-    }
-
-    .form-field {
-      margin-bottom: 16px;
-    }
-
-    .form-field label {
-      display: block;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    /* Navigation Tabs */
-    .progress-wrapper {
-      max-width: 980px;
-      margin: -20px auto 24px;
-      padding: 0 16px;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      background: var(--bg-card);
-      padding: 8px;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      flex: 1;
-      min-width: 150px;
-      border: none;
-      background: transparent;
-      padding: 12px 10px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .welcome-screen {
+      min-height: 70vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     }
 
-    .tab-btn span.step-num {
-      font-size: 0.75rem;
-      background: #f1f5f9;
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .welcome-icon { font-size: 3.4rem; margin-bottom: 10px; }
+    .welcome-title { font-size: 1.7rem; color: var(--coffee); margin: 0 0 8px; }
+    .welcome-sub { color: var(--muted); max-width: 540px; margin: 0 auto 28px; font-size: 1.02rem; }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: white;
-    }
-
-    .tab-btn.active span.step-num {
-      background: rgba(255, 255, 255, 0.25);
-      color: white;
-    }
-
-    .view-section {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .stage-panel {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .stage-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--bg-card);
+    .big-start-btn {
+      background: linear-gradient(135deg, #0f766e, #0ea5e9);
+      color: #fff;
+      border: none;
       border-radius: 18px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .card h2 {
-      font-size: 1.4rem;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .story-box {
-      background: var(--accent-light);
-      border-right: 5px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 12px;
-      margin: 14px 0;
-    }
-
-    .story-box h3 {
-      color: #92400e;
-      font-size: 1.08rem;
-      margin-bottom: 4px;
-    }
-
-    /* Microscope Cards */
-    .micro-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin: 16px 0;
-    }
-
-    .micro-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      background: #fcfdfd;
-      transition: all 0.2s;
-    }
-
-    .micro-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .micro-visual {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 4px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    select, input[type="text"], input[type="number"], input[type="password"], textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      font-size: 0.96rem;
-      background: white;
-      color: var(--text-main);
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .feedback-banner {
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin-top: 14px;
-      font-weight: 700;
-      display: none;
-    }
-
-    .feedback-banner.success {
-      display: block;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #86efac;
-    }
-
-    .feedback-banner.error {
-      display: block;
-      background: var(--error-bg);
-      color: var(--error);
-      border: 1px solid #fca5a5;
-    }
-
-    /* Lab Layout */
-    .lab-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .lab-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .control-group {
-      margin-bottom: 16px;
-    }
-
-    .control-group label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .radio-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-option {
-      flex: 1;
-      min-width: 90px;
-      text-align: center;
-      padding: 10px 8px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      padding: 20px 44px;
+      font-size: 1.35rem;
+      font-weight: 800;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: all 0.15s;
-      background: white;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .big-start-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.4);
     }
 
-    .pill-option.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    .beaker-stage {
-      background: #f1f5f9;
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    .timer-display {
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 10px;
-    }
-
-    .beaker-wrapper {
-      position: relative;
-      width: 170px;
-      height: 200px;
-      margin: 10px auto 18px;
-      border: 4px solid #64748b;
-      border-top: none;
-      border-radius: 0 0 24px 24px;
-      background: rgba(255, 255, 255, 0.7);
-      overflow: hidden;
-    }
-
-    .liquid {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 75%;
-      background: linear-gradient(180deg, rgba(180, 120, 60, 0.75) 0%, rgba(120, 72, 32, 0.9) 100%);
-      transition: background 0.4s;
-    }
-
-    .liquid.cold {
-      background: linear-gradient(180deg, rgba(147, 197, 253, 0.65) 0%, rgba(120, 82, 48, 0.85) 100%);
-    }
-
-    .liquid.hot {
-      background: linear-gradient(180deg, rgba(217, 119, 6, 0.8) 0%, rgba(110, 58, 22, 0.95) 100%);
-    }
-
-    .spoon {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      width: 8px;
-      height: 175px;
-      background: #94a3b8;
+    .stealth-teacher-trigger {
+      position: fixed;
+      bottom: 8px;
+      left: 12px;
+      font-size: 11px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 6px;
       border-radius: 4px;
-      transform-origin: top center;
-      transform: translateX(-50%);
-    }
-
-    .spoon.stirring {
-      animation: stirAnim 0.45s infinite alternate ease-in-out;
-    }
-
-    @keyframes stirAnim {
-      from { transform: translateX(-50%) rotate(-16deg); }
-      to { transform: translateX(-50%) rotate(16deg); }
-    }
-
-    .sugar-pile {
-      position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 90px;
-      height: 26px;
-      background: #ffffff;
-      border-radius: 50% 50% 12px 12px;
-      box-shadow: 0 0 6px rgba(255,255,255,0.9);
-      transition: transform 0.2s linear, opacity 0.2s linear;
-    }
-
-    .steam {
-      font-size: 1.4rem;
-      height: 28px;
-      color: #94a3b8;
-      letter-spacing: 6px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.2s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: white;
-    }
-
-    .btn-outline {
-      background: white;
-      color: var(--text-main);
-      border: 1.5px solid #cbd5e1;
-    }
-
-    .btn-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 20px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    th {
-      background: #f1f5f9;
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
-
-    /* Fair Test Grid */
-    .fair-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin: 14px 0 20px;
-    }
-
-    .var-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: #fcfdfd;
-    }
-
-    .var-card label {
-      display: block;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--primary-dark);
-      font-size: 0.92rem;
-    }
-
-    .question-block {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .question-block h4 {
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-      font-size: 1.05rem;
-    }
-
-    /* Thank You Screen */
-    .thank-you-box {
-      text-align: center;
-      padding: 40px 24px;
-    }
-
-    .check-circle {
-      width: 80px;
-      height: 80px;
-      background: var(--success-bg);
-      color: var(--success);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      margin: 0 auto 18px;
-      font-weight: 900;
-    }
-
-    /* Teacher Dashboard */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin: 16px 0 22px;
-    }
-
-    .stat-card {
-      background: #f0fdfa;
-      border: 1.5px solid #99f6e4;
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .stat-card .num {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-    }
-
-    .stat-card .lbl {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .teacher-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .teacher-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .student-list-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #f8fafc;
-    }
-
-    .student-list-header {
-      background: #e2e8f0;
-      padding: 12px 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .student-row-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: white;
-      transition: background 0.15s;
-    }
-
-    .student-row-wrapper:hover, .student-row-wrapper.selected {
-      background: var(--primary-light);
-    }
-
-    .student-row-main {
-      flex: 1;
-      text-align: right;
-      padding: 12px 14px;
-      border: none;
+      z-index: 999;
       background: transparent;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      border: none;
     }
+    .stealth-teacher-trigger:hover { color: #94a3b8; }
 
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding-left: 10px;
-    }
-
-    .icon-action-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
       font-size: 0.9rem;
-      transition: all 0.15s;
-    }
-
-    .icon-action-btn.edit:hover {
-      background: #fef3c7;
-      border-color: #f59e0b;
-    }
-
-    .icon-action-btn.delete:hover {
-      background: #fee2e2;
-      border-color: #ef4444;
-    }
-
-    .privacy-active-btn {
-      background: #0f172a !important;
-      color: #fbbf24 !important;
-      border-color: #0f172a !important;
-    }
-
-    /* Live Progress Badges & Bars */
-    .progress-pill {
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-coffee { background: var(--coffee); color: #fff; }
+    .btn-iced { background: var(--iced); color: #fff; }
+    .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
+    .btn-orange { background: #d97706; color: #fff; }
+    .btn-emerald { background: #047857; color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--coffee); }
+
+    /* شاشة انتظار بدء المعلم */
+    .lobby-screen {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .pulse-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ccfbf1;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 14px;
+      animation: pulseAnim 1.8s infinite;
+    }
+    @keyframes pulseAnim {
+      0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); }
+      70% { box-shadow: 0 0 0 18px rgba(15, 118, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+    }
+
+    /* شاشة ملخص الطالب عند إنهاء النشاط */
+    .summary-screen {
+      background: var(--card);
+      border: 2px solid #86efac;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+    }
+    .summary-hero {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .sum-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .sum-box strong { display: block; font-size: 1.5rem; color: #0f766e; }
+
+    .sync-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-left: 6px;
+    }
+
+    .station-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .station-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: right;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .station-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .station-btn.active { background: var(--coffee); color: #fff; border-color: var(--coffee); }
+    .station-btn.active small { color: #f3e8df; }
+    .station-btn.locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      cursor: not-allowed;
+    }
+    .station-btn.locked small { color: #94a3b8; }
+
+    .gate-toast {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: gatePopIn 0.2s ease-out;
+      text-align: right;
+    }
+    @keyframes gatePopIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+    .rank-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #faf7f2;
+      border: 2px solid #e2d9cc;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: grab;
+      user-select: none;
+    }
+    .rank-item.dragging { opacity: 0.5; border-color: var(--accent); }
+
+    .choice-group {
+      margin-bottom: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .choice-title { font-weight: 700; margin-bottom: 10px; color: var(--coffee); }
+    .choice-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+
+    .opt-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .opt-btn:hover { border-color: var(--coffee-mid); }
+    .opt-btn.selected { background: #fef3c7; border-color: #d97706; color: #78350f; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .feedback-pill {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .fb-ok { background: #dcfce7; color: #166534; }
+    .fb-bad { background: #fee2e2; color: #991b1b; }
+
+    .sort-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sort-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active-ind { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+    .pill-btn.active-dep { background: #fce7f3; border-color: #db2777; color: #831843; }
+    .pill-btn.active-ctrl { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+    .cup-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .temp-readout { font-size: 1.35rem; font-weight: 800; margin: 4px 0; }
+    .hot-text { color: #c2410c; }
+    .iced-text { color: #0369a1; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+    th { background: #f1f5f9; color: #0f172a; }
+
+    .cup-preview-box {
+      background: linear-gradient(180deg, #f8fafc, #eef2f6);
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    input[type="text"], input[type="password"], select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: #0f172a;
+    }
+    .modal-box input, .modal-box select { width: 100%; }
+
+    label { display: block; font-weight: 700; margin: 10px 0 6px; }
+
+    /* ========== تصميم لوحة المعلم الثابت المطابق للصورة المرجعية ========== */
+    .td-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .td-title-wrap h2 {
+      margin: 0;
+      font-size: 1.35rem;
       font-weight: 800;
-      white-space: nowrap;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .td-title-wrap p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+    .td-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* شريط التحكم بإيقاع الحصة (كيوري بود) */
+    .session-pace-bar {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pace-status-badge {
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .pace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .td-live-banner {
+      margin-top: 12px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .td-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) {
+      .td-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .td-kpi-row { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
       border: 1.5px solid transparent;
     }
+    .kpi-total { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+    .kpi-done { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .kpi-prog { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .kpi-metric { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
 
-    .progress-pill.in-progress {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fca5a5;
+    .kpi-val { font-size: 1.75rem; font-weight: 900; line-height: 1.2; }
+    .kpi-lbl { font-size: 0.86rem; font-weight: 700; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .dot-green { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; display: inline-block; }
+    .dot-red { width: 9px; height: 9px; border-radius: 50%; background: #dc2626; display: inline-block; }
+
+    .td-filter-strip {
+      margin-top: 14px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-
-    .progress-pill.completed {
-      background: #dcfce7;
-      color: #15803d;
-      border-color: #86efac;
+    .td-filter-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #dc2626;
-      animation: pulseRed 1.3s infinite ease-in-out;
+    .td-filter-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-left: 4px;
     }
-
-    @keyframes pulseRed {
-      0%, 100% { transform: scale(0.85); opacity: 0.6; }
-      50% { transform: scale(1.25); opacity: 1; }
-    }
-
-    .mini-progress-track {
-      width: 100%;
-      height: 5px;
-      background: #e2e8f0;
+    .filter-chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
       border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-chip.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+    .filter-chip.active .dot-green,
+    .filter-chip.active .dot-red {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.7);
     }
 
-    .mini-progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease, background-color 0.35s ease;
+    .td-filter-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .group-badge {
-      display: inline-block;
+    .td-split-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .td-split-layout { grid-template-columns: 1fr; }
+    }
+
+    .student-detail-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .sd-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sd-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .sd-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .group-tag {
       background: #e0f2fe;
       color: #0369a1;
       border: 1px solid #bae6fd;
-      padding: 1px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .filter-toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      background: #f8fafc;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .filter-chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: white;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-chip.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .sync-badge {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
     }
-
-    .detail-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      background: white;
+    .pill-prog {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill-done {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .sd-meta {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .sd-actions {
+      display: flex;
+      gap: 8px;
     }
 
-    /* Custom Modal for PIN */
+    .sd-section {
+      margin-top: 16px;
+    }
+    .sd-sec-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .sd-answer-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: #14532d;
+      line-height: 1.6;
+    }
+
+    .student-roster-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    .roster-item {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .roster-item:hover { border-color: #94a3b8; }
+    .roster-item.selected {
+      background: #ccfbf1;
+      border-color: #0f766e;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.12);
+    }
+    .roster-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .roster-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+    .roster-mini-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-mini-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .icon-mini-btn:hover { background: #f1f5f9; }
+    .roster-sub-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.6);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 200;
       padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
+      z-index: 1000;
     }
 
     .modal-box {
-      background: white;
+      background: #fff;
       border-radius: 18px;
-      padding: 26px;
-      max-width: 400px;
+      padding: 24px;
+      max-width: 420px;
       width: 100%;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      text-align: center;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Top Persistent Bar -->
-  <div class="top-bar">
-    <div class="student-badge" id="top-student-info">
-      <span>🧪 مختبر الذوبان السريع — برنامج موهبة</span>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>نشاط ٦: حفظ المشروبات على درجة الحرارة المناسبة (القهوة مثالاً)</h1>
+      <p>تقصٍّ تفاعلي حول المواد الموصلة والعازلة للحرارة</p>
     </div>
-    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-      <span id="live-sync-badge" class="sync-badge" style="display: none;">تم الحفظ تلقائيًا ✓</span>
-      <span id="cloud-status" style="font-size: 0.78rem; color: #94a3b8;">جاري الاتصال بقاعدة البيانات...</span>
-      <button class="teacher-trigger-btn" onclick="openPinModal()">📊 لوحة المعلم</button>
+    <div id="header-student-info" class="hidden">
+      <span class="badge" id="student-badge"></span>
     </div>
   </div>
+</header>
 
-  <header>
-    <div class="badge-top">برنامج موهبة الإثرائي • مهارة البحث والتقصي</div>
-    <h1>مختبر الذوبان السريع (Rapid Dissolving)</h1>
-    <p>نشاط تفاعلي لاستقصاء العوامل المؤثرة في سرعة ذوبان السكر، تصميم اختبار عادل، وتحليل البيانات لمالك المقهى</p>
-  </header>
-
-  <!-- VIEW 1: MANDATORY STUDENT LOGIN GATE -->
-  <section id="view-login" class="view-section active">
-    <div class="container">
-      <div class="login-card">
-        <h2>👋 أهلاً بك في المختبر التفاعلي</h2>
-        <p class="sub">يرجى تسجيل بياناتك للبدء في تنفيذ التجربة وحفظ نتائجك للمعلم</p>
-
-        <div class="form-field">
-          <label for="student-name-input">اسم الطالب / الطالبة الكامل <span style="color: var(--error);">*</span></label>
-          <input type="text" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." autocomplete="off">
-        </div>
-
-        <div class="form-field">
-          <label for="student-group-input">رقم المجموعة <span style="color: var(--error);">*</span></label>
-          <input type="number" id="student-group-input" min="1" max="99" placeholder="أدخل رقم مجموعتك (مثال: 1 أو 2)" autocomplete="off">
-        </div>
-
-        <div id="login-error" class="feedback-banner error" style="margin-bottom: 14px;"></div>
-
-        <button class="btn btn-primary" id="start-lab-btn" style="width: 100%; font-size: 1.08rem; padding: 14px;" onclick="startLabSession()">
-          🚀 ابدأ المختبر التفاعلي
-        </button>
-      </div>
-    </div>
+<div class="container">
+  <!-- ١. شاشة الترحيب -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-icon">☕🧊</div>
+    <h2 class="welcome-title">تحدي المقهى: كيف نحفظ القهوة ساخنة ومثلجة؟</h2>
+    <p class="welcome-sub">
+      استكشف المواد العازلة للحرارة عبر المحاكاة التفاعلية والاختيارات السريعة، وصمّم الفنجان المثالي لمالك المقهى.
+    </p>
+    <button type="button" class="big-start-btn" id="btn-hero-start">اضغط هنا لبدء النشاط</button>
   </section>
 
-  <!-- VIEW 2: STUDENT INTERACTIVE LAB (3 STAGES) -->
-  <section id="view-lab" class="view-section">
-    <div class="progress-wrapper">
-      <div class="nav-tabs" role="tablist">
-        <button class="tab-btn active" onclick="switchStage(1)" id="tab-1">
-          <span class="step-num">المرحلة 1</span>
-          الفحص المجهري والفرضية
-        </button>
-        <button class="tab-btn" onclick="switchStage(2)" id="tab-2">
-          <span class="step-num">المرحلة 2</span>
-          محاكاة التجربة والبيانات
-        </button>
-        <button class="tab-btn" onclick="switchStage(3)" id="tab-3">
-          <span class="step-num">المرحلة 3</span>
-          التحليل والتفكير الناقد
-        </button>
-      </div>
-    </div>
-
-    <main class="container">
-      <!-- STAGE 1: Microscope & Hypothesis -->
-      <section class="stage-panel active" id="stage-1">
-        <div class="card">
-          <h2>🔬 المرحلة 1: الفحص المجهري وصياغة الفرضية</h2>
-          <div class="story-box">
-            <h3>تحدي مالك المقهى</h3>
-            <p>يرتاد المقهى زبائن مستعجلون يطلبون قهوة محلاة بأسرع وقت ممكن. تفحّص أنواع السكر المختلفة تحت المجهر أدناه، ثم صُغ فرضيتك العلمية حول أسرع طريقة للتحلية.</p>
-          </div>
-
-          <h3 style="color: var(--primary-dark); margin-top: 16px;">عدسة المجهر: مقارنة حجم حبيبات المذاب (السكر)</h3>
-          <div class="micro-grid">
-            <div class="micro-card">
-              <div class="micro-visual">
-                <svg width="56" height="56" viewBox="0 0 60 60">
-                  <rect x="12" y="12" width="36" height="36" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-                  <line x1="12" y1="24" x2="48" y2="24" stroke="#cbd5e1" stroke-width="1"/>
-                  <line x1="24" y1="12" x2="24" y2="48" stroke="#cbd5e1" stroke-width="1"/>
-                </svg>
-              </div>
-              <h4>1. مكعب سكر مضغوط</h4>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">كتلة متماسكة ذات مساحة سطح خارجية صغيرة معرضة للسائل.</p>
-            </div>
-
-            <div class="micro-card">
-              <div class="micro-visual">
-                <svg width="64" height="64" viewBox="0 0 60 60">
-                  <polygon points="15,15 26,12 28,24 14,25" fill="#f8fafc"/>
-                  <polygon points="34,14 46,18 43,29 32,26" fill="#e2e8f0"/>
-                  <polygon points="16,34 29,32 27,45 15,44" fill="#e2e8f0"/>
-                  <polygon points="35,35 47,34 45,47 33,46" fill="#f8fafc"/>
-                </svg>
-              </div>
-              <h4>2. سكر أبيض خشن</h4>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">بلورات متوسطة الحجم منفصلة عن بعضها البعض.</p>
-            </div>
-
-            <div class="micro-card">
-              <div class="micro-visual">
-                <svg width="64" height="64" viewBox="0 0 60 60">
-                  <circle cx="18" cy="18" r="2.2" fill="#fff"/><circle cx="26" cy="15" r="2" fill="#e2e8f0"/>
-                  <circle cx="35" cy="19" r="2.3" fill="#fff"/><circle cx="43" cy="16" r="1.8" fill="#cbd5e1"/>
-                  <circle cx="15" cy="28" r="2" fill="#e2e8f0"/><circle cx="24" cy="26" r="2.4" fill="#fff"/>
-                  <circle cx="33" cy="29" r="2" fill="#fff"/><circle cx="42" cy="27" r="2.2" fill="#e2e8f0"/>
-                  <circle cx="19" cy="38" r="2.3" fill="#fff"/><circle cx="28" cy="36" r="1.9" fill="#cbd5e1"/>
-                  <circle cx="37" cy="39" r="2.2" fill="#fff"/><circle cx="44" cy="37" r="2" fill="#e2e8f0"/>
-                  <circle cx="22" cy="45" r="2" fill="#fff"/><circle cx="34" cy="45" r="2.1" fill="#e2e8f0"/>
-                </svg>
-              </div>
-              <h4>3. سكر ناعم (بودرة)</h4>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">دقائق متناهية الصغر توفر أكبر مساحة سطح تلامس مع المذيب.</p>
-            </div>
-          </div>
-
-          <div class="question-block" style="margin-top: 18px;">
-            <h4>صياغة الفرضية العلمية:</h4>
-            <div class="form-field">
-              <label for="hyp-choice">اختر العامل الأهم برأيك لتسريع ذوبان السكر:</label>
-              <select id="hyp-choice">
-                <option value="">-- اختر فرضيتك الأولية --</option>
-                <option value="السكر الناعم + الماء الساخن + التحريك السريع">الجمع بين السكر الناعم والماء الساخن والتحريك السريع</option>
-                <option value="رفع درجة حرارة السائل (الماء الساخن)">رفع درجة حرارة السائل (القهوة الساخنة)</option>
-                <option value="طحن السكر إلى بودرة ناعمة">طحن السكر وتقليل حجم حبيباته (سكر بودرة)</option>
-                <option value="زيادة سرعة التحريك بالملعقة">زيادة سرعة التحريك بالملعقة</option>
-              </select>
-            </div>
-            <div class="form-field" style="margin-bottom: 0;">
-              <label for="hyp-reason">برّر فرضيتك علميًا (لماذا تتوقع ذلك؟):</label>
-              <textarea id="hyp-reason" rows="2" placeholder="اكتب تفسيرك العلمي بناءً على حركة الدقائق أو مساحة السطح..."></textarea>
-            </div>
-          </div>
-
-          <div id="s1-error" class="feedback-banner error"></div>
-
-          <div class="btn-row" style="justify-content: flex-end;">
-            <button class="btn btn-primary" onclick="goToStage2()">حفظ الفرضية والانتقال للمختبر الافتراضي ←</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- STAGE 2: Virtual Lab Simulation & 3 Trials -->
-      <section class="stage-panel" id="stage-2">
-        <div class="card">
-          <h2>🧪 المرحلة 2: محاكاة التجربة والاختبار العادل</h2>
-          <p style="color: var(--text-muted); margin-bottom: 16px;">
-            نفّذ <strong>3 محاولات على الأقل</strong> مع تغيير عامل واحد في كل مرة وإبقاء بقية العوامل ثابتة (كمية السكر 5 جم وحجم السائل 150 مل) لتسجيل البيانات في الجدول.
-          </p>
-
-          <div class="lab-layout">
-            <div>
-              <div class="control-group">
-                <label>نوع السكر / حجم الحبيبات (المُذاب):</label>
-                <div class="radio-pills" id="pill-size">
-                  <div class="pill-option" data-val="cube" onclick="selectPill('size', 'cube', this)">مكعب سكر</div>
-                  <div class="pill-option selected" data-val="coarse" onclick="selectPill('size', 'coarse', this)">سكر خشن</div>
-                  <div class="pill-option" data-val="powder" onclick="selectPill('size', 'powder', this)">سكر ناعم (بودرة)</div>
-                </div>
-              </div>
-
-              <div class="control-group">
-                <label>درجة حرارة السائل (المُذيب):</label>
-                <div class="radio-pills" id="pill-temp">
-                  <div class="pill-option" data-val="cold" onclick="selectPill('temp', 'cold', this)">بارد (10°م)</div>
-                  <div class="pill-option selected" data-val="warm" onclick="selectPill('temp', 'warm', this)">دافئ (45°م)</div>
-                  <div class="pill-option" data-val="hot" onclick="selectPill('temp', 'hot', this)">ساخن (85°م)</div>
-                </div>
-              </div>
-
-              <div class="control-group">
-                <label>سرعة التحريك:</label>
-                <div class="radio-pills" id="pill-stir">
-                  <div class="pill-option" data-val="none" onclick="selectPill('stir', 'none', this)">بدون تحريك</div>
-                  <div class="pill-option selected" data-val="slow" onclick="selectPill('stir', 'slow', this)">تحريك بطيء</div>
-                  <div class="pill-option" data-val="fast" onclick="selectPill('stir', 'fast', this)">تحريك سريع</div>
-                </div>
-              </div>
-
-              <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button class="btn btn-primary" id="run-btn" onclick="runSimulation()" style="flex: 2;">▶ ابدأ الذوبان</button>
-                <button class="btn btn-outline" onclick="resetSimulation()" style="flex: 1;">إعادة ضبط</button>
-              </div>
-            </div>
-
-            <div class="beaker-stage">
-              <div class="steam" id="steam-indicator">♨</div>
-              <div class="timer-display" id="timer-text">0.0 ث</div>
-              <div class="beaker-wrapper">
-                <div class="liquid" id="liquid-el"></div>
-                <div class="spoon" id="spoon-el"></div>
-                <div class="sugar-pile" id="sugar-el"></div>
-              </div>
-              <p id="sim-status" style="font-weight: 700; color: var(--text-muted); font-size: 0.9rem;">اضغط «ابدأ الذوبان» لقياس الزمن بالثواني</p>
-            </div>
-          </div>
-
-          <hr style="border: none; border-top: 1px solid var(--border); margin: 22px 0;">
-
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <h3 style="color: var(--primary-dark);">📊 جدول المحاولات المسجلة (<span id="trial-counter">0</span> / 3 محاولات مطلوبة)</h3>
-            <button class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="clearTable()">مسح الجدول</button>
-          </div>
-
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>المحاولة</th>
-                  <th>نوع السكر (الحجم)</th>
-                  <th>درجة الحرارة</th>
-                  <th>التحريك</th>
-                  <th>زمن الذوبان الكامل</th>
-                </tr>
-              </thead>
-              <tbody id="results-body">
-                <tr id="empty-row">
-                  <td colspan="5" style="color: var(--text-muted);">لم يتم تسجيل أي محاولة بعد. نفّذ 3 محاولات على الأقل!</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div id="s2-error" class="feedback-banner error"></div>
-
-          <div class="btn-row">
-            <button class="btn btn-outline" onclick="switchStage(1)">→ السابق</button>
-            <button class="btn btn-primary" onclick="goToStage3()">الانتقال إلى أسئلة التحليل والتفكير الناقد ←</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- STAGE 3: Critical Thinking & Final Submission -->
-      <section class="stage-panel" id="stage-3">
-        <div class="card">
-          <h2>🧠 المرحلة 3: التحليل والتفكير الناقد لموهبة</h2>
-          <p style="color: var(--text-muted); margin-bottom: 18px;">أجب عن أسئلة التحليل العلمي التالية بناءً على نتائج تجربتك، ثم أرسل ملفك للمعلم.</p>
-
-          <!-- Q1: Variables -->
-          <div class="question-block">
-            <h4>1. تحديد متغيرات الاختبار العادل في تجربتك:</h4>
-            <div class="fair-grid" style="margin-bottom: 0;">
-              <div class="var-card">
-                <label for="ans-ind">المتغير المستقل (الذي قمت بتغييره):</label>
-                <select id="ans-ind">
-                  <option value="">-- اختر --</option>
-                  <option value="درجة حرارة السائل">درجة حرارة السائل</option>
-                  <option value="سرعة التحريك">سرعة التحريك</option>
-                  <option value="حجم حبيبات السكر">حجم حبيبات السكر</option>
-                  <option value="تغيير جميع العوامل معًا">تغيير جميع العوامل معًا</option>
-                </select>
-              </div>
-              <div class="var-card">
-                <label for="ans-dep">المتغير التابع (الذي قمت بقياسه):</label>
-                <select id="ans-dep">
-                  <option value="">-- اختر --</option>
-                  <option value="زمن الذوبان الكامل بالثواني">زمن الذوبان الكامل بالثواني</option>
-                  <option value="حجم الكوب">حجم الكوب</option>
-                  <option value="لون الملعقة">لون الملعقة</option>
-                </select>
-              </div>
-              <div class="var-card">
-                <label for="ans-ctrl">المتغيرات الثابتة (التي بقيت دون تغيير):</label>
-                <select id="ans-ctrl">
-                  <option value="">-- اختر --</option>
-                  <option value="كمية السكر (5 جم) وحجم الماء (150 مل)">كمية السكر (5 جم) وحجم الماء (150 مل)</option>
-                  <option value="زمن الذوبان">زمن الذوبان</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Q2: Deep Thinking -->
-          <div class="question-block">
-            <h4>2. سؤال التفكير العميق (التبلور والتشبع):</h4>
-            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 8px;">
-              فسّر سبب ظهور بلورات السكر على حافة الفنجان عند تبريد القهوة المحلاة، وما الفرق بين <strong>المحلول المشبع</strong> و<strong>المحلول فوق المشبع</strong>؟
-            </p>
-            <textarea id="ans-crystallization" rows="3" placeholder="اكتب تفسيرك العلمي هنا..."></textarea>
-          </div>
-
-          <!-- Q3: Roleplay Pitch -->
-          <div class="question-block">
-            <h4>3. توصية علمية لمالك المقهى (لعب الأدوار):</h4>
-            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 8px;">
-              بصفتك مستشارًا علميًا، ما أسرع طريقة عملية توصي بها مالك المقهى لتحلية قهوة الزبائن المستعجلين مدعومة بالأرقام من جدولك؟
-            </p>
-            <textarea id="ans-pitch" rows="3" placeholder="سيدي مالك المقهى، أوصي باستخدام... لأن زمن الذوبان انخفض إلى..."></textarea>
-          </div>
-
-          <div id="s3-error" class="feedback-banner error"></div>
-
-          <div class="btn-row">
-            <button class="btn btn-outline" onclick="switchStage(2)">→ العودة للمختبر</button>
-            <button class="btn btn-accent" id="submit-all-btn" onclick="submitStudentWork()" style="font-size: 1.05rem; padding: 14px 26px;">
-              ✅ إنهاء وإرسال الإجابات للمعلم
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
+  <!-- ٢. شاشة انتظار بدء المعلم (أسلوب كيوري بود) -->
+  <section id="lobby-screen" class="lobby-screen hidden">
+    <div class="pulse-ring">⏳</div>
+    <h2 style="color:var(--coffee); margin:0 0 8px;">تم تسجيل دخولك بنجاح!</h2>
+    <p id="lobby-student-label" style="font-weight:700; color:#0f766e; margin:0 0 10px;"></p>
+    <p style="color:var(--muted); max-width:480px; margin:0 auto;">
+      بانتظار قيام المعلم بتفعيل النشاط من لوحة التحكم. سيفتح النشاط على شاشتك تلقائيًا فور البدء.
+    </p>
   </section>
 
-  <!-- VIEW 3: THANK YOU & CONFIRMATION SCREEN -->
-  <section id="view-thanks" class="view-section">
-    <div class="container">
-      <div class="card thank-you-box" style="margin-top: 24px;">
-        <div class="check-circle">✓</div>
-        <h2 style="justify-content: center; font-size: 1.7rem;">تم إرسال إجاباتك ونتائج تجربتك بنجاح!</h2>
-        <p id="thanks-summary" style="color: var(--text-muted); max-width: 560px; margin: 10px auto 24px; font-size: 1.05rem;"></p>
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn btn-outline" onclick="location.reload()">بدء جلسة طالب جديد</button>
-          <button class="btn btn-primary" onclick="openPinModal()">📊 عرض لوحة المعلم</button>
-        </div>
+  <!-- ٣. شاشة ملخص الطالب عند إنهاء النشاط -->
+  <section id="student-summary-screen" class="summary-screen hidden">
+    <div class="summary-hero">
+      <div style="font-size:2.8rem;">🎓✨</div>
+      <h2 style="margin:6px 0; color:#0f172a;">انتهى النشاط — ملخص مشاركتك</h2>
+      <p id="sum-student-meta" style="color:#64748b; margin:0;"></p>
+    </div>
+
+    <div class="summary-kpis">
+      <div class="sum-box">
+        <strong id="sum-progress">0%</strong>
+        <span>نسبة الإنجاز النهائية</span>
+      </div>
+      <div class="sum-box">
+        <strong id="sum-score">0</strong>
+        <span>مجموع النقاط</span>
+      </div>
+      <div class="sum-box">
+        <strong id="sum-correct-count">0 / 10</strong>
+        <span>الإجابات الصحيحة</span>
       </div>
     </div>
+
+    <div id="sum-details-list" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;"></div>
   </section>
 
-  <!-- VIEW 4: TEACHER DASHBOARD -->
-  <section id="view-teacher" class="view-section">
-    <div class="container">
-      <div class="card" style="margin-top: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-          <div>
-            <h2>📊 لوحة المعلم — المتابعة اللحظية لطلاب موهبة</h2>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">يظهر كل طالب فور دخوله وتتحدث نسبة إنجازه وإجاباته تلقائيًا في كل خطوة.</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-outline" id="privacy-toggle-btn" onclick="togglePrivacyMode()" title="إخفاء أسماء الطلاب أثناء مشاركة الشاشة">👁️ وضع الخصوصية: متوقف</button>
-            <button class="btn btn-outline" onclick="openChangePinModal()">🔑 تغيير رمز الدخول</button>
-            <button class="btn btn-primary" onclick="exportToCSV()">📥 تصدير Excel / CSV</button>
-            <button class="btn btn-accent" onclick="copyReportToClipboard()">📋 نسخ التقرير</button>
-            <button class="btn btn-outline" onclick="exitTeacherView()">خروج</button>
-          </div>
+  <!-- ٤. منطقة النشاط التفاعلي للطالب -->
+  <main id="activity-main" class="hidden">
+    <div class="sync-bar">
+      <div>
+        <span class="status-dot"></span>
+        <span id="sync-status">متصل</span>
+      </div>
+      <div>
+        <span class="badge" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;" id="allowed-stage-badge">
+          المتاح حاليًا: المحطة ١
+        </span>
+        <strong style="margin-right:10px;">النقاط: <span id="score-display">0</span></strong> |
+        <span id="progress-display">الإنجاز: 0%</span>
+      </div>
+    </div>
+
+    <div id="gate-toast" class="gate-toast hidden"></div>
+
+    <div class="station-tabs">
+      <button type="button" class="station-btn active" data-station="s1" data-idx="1">
+        <span class="tab-title">المحطة ١: التوقع والاختبار العادل</span>
+        <small>سحب وترتيب + تصنيف المتغيرات</small>
+      </button>
+      <button type="button" class="station-btn locked" data-station="s2" data-idx="2">
+        <span class="tab-title">🔒 المحطة ٢: مختبر المحاكاة الحرارية</span>
+        <small>بانتظار إذن المعلم للانتقال</small>
+      </button>
+      <button type="button" class="station-btn locked" data-station="s3" data-idx="3">
+        <span class="tab-title">🔒 المحطة ٣: تحديات المقهى والتحليل</span>
+        <small>بانتظار إذن المعلم للانتقال</small>
+      </button>
+      <button type="button" class="station-btn locked" data-station="s4" data-idx="4">
+        <span class="tab-title">🔒 المحطة ٤: مصمم الفنجان المثالي</span>
+        <small>بانتظار إذن المعلم للانتقال</small>
+      </button>
+    </div>
+
+    <section id="station-s1" class="card">
+      <h2>المحطة ١: ترتيب المواد العازلة وتصميم الاختبار العادل</h2>
+      <p>يريد مالك المقهى حفظ القهوة ساخنة في الأيام الباردة ومثلجة في الأيام الحارة. ابدأ بوضع توقعك ثم اضبط شروط الاختبار العادل:</p>
+
+      <div class="grid-2">
+        <div>
+          <div class="choice-title">أولًا: اسحب المواد (أو استخدم الأسهم) لترتيبها من الأكثر عزلًا (١) إلى الأقل عزلًا (٤):</div>
+          <div class="rank-list" id="rank-list"></div>
         </div>
-
-        <div id="teacher-toast" class="feedback-banner success" style="margin-bottom: 14px;"></div>
-
-        <!-- Quick Stats -->
-        <div class="stats-bar">
-          <div class="stat-card">
-            <div class="num" id="stat-total-students">0</div>
-            <div class="lbl">إجمالي الطلاب الحاضرين</div>
-          </div>
-          <div class="stat-card" style="background: #dcfce7; border-color: #86efac;">
-            <div class="num" id="stat-completed-students" style="color: #15803d;">0</div>
-            <div class="lbl" style="color: #166534;">المكتملون 100% 🟢</div>
-          </div>
-          <div class="stat-card" style="background: #fee2e2; border-color: #fca5a5;">
-            <div class="num" id="stat-inprogress-students" style="color: #b91c1c;">0</div>
-            <div class="lbl" style="color: #991b1b;">قيد التنفيذ 🔴</div>
-          </div>
-          <div class="stat-card">
-            <div class="num" id="stat-avg-fastest">—</div>
-            <div class="lbl">متوسط أسرع زمن ذوبان</div>
-          </div>
-        </div>
-
-        <!-- Filter Toolbar -->
-        <div class="filter-toolbar">
-          <span style="font-weight: 800; font-size: 0.88rem; color: var(--text-muted);">تصفية العرض:</span>
-          <button class="filter-chip active" id="filter-status-all" onclick="setStatusFilter('all')">الكل</button>
-          <button class="filter-chip" id="filter-status-inprogress" onclick="setStatusFilter('inprogress')">قيد التنفيذ 🔴</button>
-          <button class="filter-chip" id="filter-status-completed" onclick="setStatusFilter('completed')">مكتمل 100% 🟢</button>
-          <div style="margin-right: auto; display: flex; align-items: center; gap: 6px;">
-            <label for="filter-group-select" style="font-weight: 800; font-size: 0.85rem; color: var(--text-muted);">المجموعة:</label>
-            <select id="filter-group-select" onchange="setGroupFilter(this.value)" style="width: auto; padding: 5px 12px; font-size: 0.85rem;">
-              <option value="all">جميع المجموعات</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Students List + Selected Student Detail -->
-        <div class="teacher-layout">
-          <div class="student-list-box">
-            <div class="student-list-header">قائمة الطلاب (<span id="list-count">0</span>)</div>
-            <div id="students-list-container">
-              <div style="padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
-                بانتظار دخول الطلاب للمختبر...
-              </div>
-            </div>
-          </div>
-
-          <div class="detail-card" id="student-detail-pane">
-            <div style="text-align: center; color: var(--text-muted); padding: 40px 16px;">
-              اختر اسم طالب من القائمة لعرض نسبة إنجازه وإجاباته وجدول قياساته بالتفصيل.
-            </div>
-          </div>
+        <div>
+          <div class="choice-title">ثانيًا: صنّف كل عنصر في التجربة بالنقر على نوعه الصحيح:</div>
+          <div id="variables-sort-list" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </div>
+
+      <div style="margin-top:18px;" id="s1-mcq-container"></div>
+
+      <div style="text-align:left; margin-top:14px;">
+        <button type="button" class="btn btn-primary" onclick="tryGoStation('s2', this)">الانتقال إلى المحطة ٢ ←</button>
+      </div>
+    </section>
+
+    <section id="station-s2" class="card hidden">
+      <h2>المحطة ٢: محاكاة ميزان الحرارة الرقمي للقهوة الساخنة والمثلجة</h2>
+      <p>جرّب القهوة الساخنة (85°C) ثم جرّب القهوة المثلجة (4°C)، وتابع كيف تحافظ المواد العازلة على درجة الحرارة خلال 15 دقيقة:</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+        <button type="button" class="btn btn-coffee" id="btn-mode-hot">☕ قهوة ساخنة (يوم بارد 22°C)</button>
+        <button type="button" class="btn btn-iced" id="btn-mode-iced">🧊 قهوة مثلجة (يوم حار 34°C)</button>
+        <span class="badge" style="background:#f3ede4; color:var(--ink); border-color:var(--border);">
+          الزمن: <strong id="sim-time">0</strong> / 15 دقيقة
+        </span>
+        <button type="button" class="btn btn-primary" id="btn-sim-step">قياس الحرارة بعد +5 دقائق</button>
+        <button type="button" class="btn btn-outline" id="btn-sim-reset">إعادة التجربة</button>
+      </div>
+
+      <div class="grid-4" id="sim-cups-grid"></div>
+
+      <h3 style="margin-top:20px; color:var(--coffee);">جدول القراءات الرقمية (°C)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>المادة المحيطة</th>
+              <th>النمط</th>
+              <th>0 د</th>
+              <th>5 د</th>
+              <th>10 د</th>
+              <th>15 د</th>
+              <th>مقدار التغير</th>
+            </tr>
+          </thead>
+          <tbody id="sim-table-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:20px; color:var(--coffee);">الرسم البياني لتغير درجة الحرارة مع الزمن</h3>
+      <canvas id="temp-chart" width="900" height="270" style="width:100%; max-height:290px; border:1px solid var(--border); border-radius:12px; background:#fff;"></canvas>
+
+      <div style="display:flex; justify-content:space-between; margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="tryGoStation('s1')">→ المحطة السابقة</button>
+        <button type="button" class="btn btn-primary" onclick="tryGoStation('s3', this)">الانتقال إلى المحطة ٣ ←</button>
+      </div>
+    </section>
+
+    <section id="station-s3" class="card hidden">
+      <h2>المحطة ٣: تحليل البيانات وتحديات المقهى (اختر الإجابة الأدق)</h2>
+      <p>أجب عن الأسئلة التفاعلية التالية بالاعتماد على نتائج المحاكاة والرسم البياني:</p>
+      <div id="s3-mcq-container"></div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="tryGoStation('s2')">→ المحطة السابقة</button>
+        <button type="button" class="btn btn-primary" onclick="tryGoStation('s4', this)">الانتقال إلى المحطة ٤ ←</button>
+      </div>
+    </section>
+
+    <section id="station-s4" class="card hidden">
+      <h2>المحطة ٤: صمّم الفنجان المثالي لمالك المقهى (تحدّي التركيب)</h2>
+      <p>اختر مواصفات الفنجان المثالي الذي يحفظ الساخن والبارد، ويكون آمنًا للأطفال ومناسبًا للطقس الحار والبارد:</p>
+
+      <div class="grid-2">
+        <div id="cup-builder-options"></div>
+        <div class="cup-preview-box">
+          <h3 style="margin-top:0; color:var(--coffee);">معاينة الفنجان المثالي المُصمَّم</h3>
+          <div id="cup-svg-preview" style="margin:12px 0;"></div>
+          <div id="cup-spec-summary" style="font-size:0.95rem; text-align:right; background:#fff; padding:12px; border-radius:12px; border:1px solid var(--border);"></div>
+
+          <label for="short-pitch" style="text-align:right; margin-top:14px;">جملة قصيرة جدًا لمالك المقهى (اختياري — بحد أقصى 10 كلمات):</label>
+          <input type="text" id="short-pitch" maxlength="90" style="width:100%;" placeholder="مثال: طبقة رغوة مزدوجة وغطاء محكم تحفظ الحرارة وتمنع الانسكاب" />
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:18px;">
+        <button type="button" class="btn btn-outline" onclick="tryGoStation('s3')">→ المحطة السابقة</button>
+        <button type="button" class="btn btn-primary" id="btn-finish-all">اعتماد النشاط وإرسال النتيجة النهائية ✓</button>
+      </div>
+      <div id="final-banner" class="feedback-pill fb-ok hidden" style="margin-top:12px; font-size:1rem;">
+        تم حفظ جميع اختياراتك وتصميمك بنجاح! بانتظار إنهاء المعلم للجلسة لعرض النتيجة الختامية.
+      </div>
+    </section>
+  </main>
+
+  <!-- ٥. لوحة المعلم الثابتة والموحدة -->
+  <section id="teacher-dashboard" class="hidden">
+    <div class="card">
+      <div class="td-header-top">
+        <div class="td-title-wrap">
+          <h2>📊 لوحة المعلم — المتابعة اللحظية للطلاب</h2>
+          <p>يظهر كل طالب فور دخوله وتتحدث نسبة إنجازه وإجاباته تلقائيًا في كل خطوة.</p>
+        </div>
+        <div class="td-toolbar">
+          <button type="button" class="btn btn-outline" id="btn-toggle-names">👁️ وضع الخصوصية: متوقف</button>
+          <button type="button" class="btn btn-outline" id="btn-change-pass">🔑 تغيير رمز الدخول</button>
+          <button type="button" class="btn btn-emerald" id="btn-export-csv">📥 تصدير CSV / Excel</button>
+          <button type="button" class="btn btn-orange" id="btn-copy-report">📋 نسخ التقرير</button>
+          <button type="button" class="btn btn-outline" id="btn-exit-teacher">خروج</button>
+        </div>
+      </div>
+
+      <!-- شريط إدارة الجلسة والتنقل اللحظي (أسلوب كيوري بود) -->
+      <div class="session-pace-bar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="pace-status-badge" id="pace-status-label">حالة الجلسة: بانتظار بدء المعلم</span>
+          <span style="font-size:0.86rem; color:#475569;" id="pace-stage-label">المحطة المفتوحة: ١ من ٤</span>
+        </div>
+        <div class="pace-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-session-start">▶️ تفعيل وبدء النشاط</button>
+          <button type="button" class="btn btn-dark btn-sm" id="btn-session-next">⏭️ فتح النشاط التالي (2)</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-session-end">⏹️ إنهاء النشاط وعرض الملخص</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-session-new">🔄 بدء حصة جديدة</button>
+        </div>
+      </div>
+
+      <div class="td-live-banner">
+        <span><span class="status-dot"></span> الاتصال اللحظي نشط — البيانات تتحدث تلقائيًا</span>
+        <span id="td-sync-label"></span>
+      </div>
+
+      <div class="td-kpi-row">
+        <div class="kpi-card kpi-total">
+          <div class="kpi-val" id="t-total-students">0</div>
+          <div class="kpi-lbl">إجمالي الطلاب الحاضرين</div>
+        </div>
+        <div class="kpi-card kpi-done">
+          <div class="kpi-val" id="t-completed-count">0</div>
+          <div class="kpi-lbl"><span class="dot-green"></span> المكتملون 100%</div>
+        </div>
+        <div class="kpi-card kpi-prog">
+          <div class="kpi-val" id="t-inprogress-count">0</div>
+          <div class="kpi-lbl"><span class="dot-red"></span> قيد التنفيذ</div>
+        </div>
+        <div class="kpi-card kpi-metric">
+          <div class="kpi-val" id="t-avg-progress">0%</div>
+          <div class="kpi-lbl">متوسط نسبة الإنجاز</div>
+        </div>
+      </div>
+
+      <div class="td-filter-strip">
+        <div class="td-filter-right">
+          <span class="td-filter-label">تصفية العرض:</span>
+          <button type="button" class="filter-chip active" data-status="all" id="chip-all">الكل</button>
+          <button type="button" class="filter-chip" data-status="inprogress" id="chip-prog"><span class="dot-red"></span> قيد التنفيذ</button>
+          <button type="button" class="filter-chip" data-status="completed" id="chip-done"><span class="dot-green"></span> مكتمل 100%</button>
+        </div>
+        <div class="td-filter-left">
+          <span class="td-filter-label">المجموعة:</span>
+          <select id="filter-group" style="min-width:170px;">
+            <option value="all">جميع المجموعات (0)</option>
+          </select>
+          <input type="text" id="filter-search" placeholder="بحث بالاسم..." style="min-width:150px;" />
+        </div>
+      </div>
+    </div>
+
+    <div class="td-split-layout">
+      <div class="student-detail-card" id="student-detail-pane">
+        <div style="color:#64748b; text-align:center; padding:32px;">
+          اختر طالبًا من قائمة الطلاب لعرض تفاصيل إنجازه واختياراته.
+        </div>
+      </div>
+
+      <aside class="student-roster-panel">
+        <div class="roster-header">
+          <span>قائمة الطلاب</span>
+          <span id="roster-count-badge">( 0 )</span>
+        </div>
+        <div class="roster-list" id="roster-list"></div>
+      </aside>
     </div>
   </section>
+</div>
 
-  <!-- PIN MODAL FOR TEACHER DASHBOARD (NO HINT SHOWN) -->
-  <div class="modal-backdrop" id="pin-modal">
-    <div class="modal-box">
-      <h3 style="color: var(--primary-dark); margin-bottom: 6px;">🔐 الدخول إلى لوحة المعلم</h3>
-      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">هذه اللوحة مخصصة للمعلم فقط. أدخل الرمز السري للمتابعة.</p>
-      <input type="password" id="pin-input" placeholder="••••" style="text-align: center; font-size: 1.2rem; letter-spacing: 6px; margin-bottom: 10px;">
-      <div id="pin-error" style="color: var(--error); font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: none;">الرمز السري غير صحيح!</div>
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <button class="btn btn-primary" onclick="verifyTeacherPin()">دخول</button>
-        <button class="btn btn-outline" onclick="closePinModal()">إلغاء</button>
-      </div>
+<button type="button" id="stealth-teacher-btn" class="stealth-teacher-trigger" aria-label="دخول المعلم">م</button>
+
+<div id="student-login-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:var(--coffee);">بيانات الدخول للنشاط</h3>
+    <label for="stu-name-input">اسم الطالب</label>
+    <input type="text" id="stu-name-input" autocomplete="off" />
+
+    <label for="stu-group-input">رقم المجموعة</label>
+    <input type="text" id="stu-group-input" autocomplete="off" />
+
+    <div id="stu-login-error" class="feedback-pill fb-bad hidden">اكتب اسم الطالب أولًا</div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
+      <button type="button" class="btn btn-outline" id="btn-cancel-login">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="btn-confirm-login">دخول</button>
     </div>
   </div>
+</div>
 
-  <!-- CHANGE TEACHER PIN MODAL -->
-  <div class="modal-backdrop" id="change-pin-modal">
-    <div class="modal-box" style="text-align: right;">
-      <h3 style="color: var(--primary-dark); margin-bottom: 10px; text-align: center;">🔑 تغيير رمز دخول المعلم</h3>
-      <div class="form-field">
-        <label for="new-pin-input">الرمز السري الجديد (4 أرقام أو أحرف على الأقل):</label>
-        <input type="password" id="new-pin-input" placeholder="أدخل الرمز الجديد...">
-      </div>
-      <div class="form-field">
-        <label for="confirm-new-pin-input">تأكيد الرمز السري الجديد:</label>
-        <input type="password" id="confirm-new-pin-input" placeholder="أعد إدخال الرمز الجديد...">
-      </div>
-      <div id="change-pin-error" style="color: var(--error); font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: none;"></div>
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <button class="btn btn-primary" id="save-pin-btn" onclick="saveNewTeacherPin()">💾 حفظ الرمز</button>
-        <button class="btn btn-outline" onclick="closeChangePinModal()">إلغاء</button>
-      </div>
+<div id="teacher-pass-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:var(--coffee);">دخول لوحة المعلم</h3>
+    <label for="teacher-pass-input">أدخل كلمة المرور</label>
+    <input type="password" id="teacher-pass-input" autocomplete="off" />
+    <div id="teacher-pass-error" class="feedback-pill fb-bad hidden">كلمة المرور غير صحيحة</div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-outline" id="btn-cancel-tpass">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="btn-confirm-tpass">فتح اللوحة</button>
     </div>
   </div>
+</div>
 
-  <!-- EDIT STUDENT MODAL -->
-  <div class="modal-backdrop" id="edit-student-modal">
-    <div class="modal-box" style="text-align: right;">
-      <h3 style="color: var(--primary-dark); margin-bottom: 10px; text-align: center;">✏️ تعديل بيانات الطالب</h3>
-      <div class="form-field">
-        <label for="edit-name-input">اسم الطالب / الطالبة:</label>
-        <input type="text" id="edit-name-input" placeholder="أدخل الاسم الصحيح...">
-      </div>
-      <div class="form-field">
-        <label for="edit-group-input">رقم المجموعة:</label>
-        <input type="number" id="edit-group-input" min="1" max="99" placeholder="أدخل رقم المجموعة...">
-      </div>
-      <div id="edit-student-error" style="color: var(--error); font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: none;"></div>
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <button class="btn btn-primary" id="save-edit-btn" onclick="saveStudentEdit()">💾 حفظ التعديل</button>
-        <button class="btn btn-outline" onclick="closeEditStudentModal()">إلغاء</button>
-      </div>
+<div id="change-pass-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:var(--coffee);">تغيير رمز دخول المعلم</h3>
+    <label for="new-pass-input">الرمز الجديد</label>
+    <input type="text" id="new-pass-input" autocomplete="off" />
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-outline" id="btn-cancel-cpass">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="btn-save-cpass">حفظ الرمز</button>
     </div>
   </div>
+</div>
 
-  <!-- DELETE CONFIRMATION MODAL -->
-  <div class="modal-backdrop" id="delete-student-modal">
-    <div class="modal-box">
-      <h3 style="color: var(--error); margin-bottom: 8px;">🗑️ تأكيد حذف الطالب</h3>
-      <p id="delete-confirm-text" style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 16px;">هل أنت متأكد من حذف هذا السجل نهائيًا؟</p>
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <button class="btn" id="confirm-delete-btn" style="background: var(--error); color: white;" onclick="confirmDeleteStudent()">نعم، احذف السجل</button>
-        <button class="btn btn-outline" onclick="closeDeleteStudentModal()">تراجع</button>
-      </div>
+<div id="edit-student-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:var(--coffee);">تعديل بيانات الطالب</h3>
+    <input type="hidden" id="edit-student-key" />
+    <label for="edit-student-name">اسم الطالب</label>
+    <input type="text" id="edit-student-name" />
+    <label for="edit-student-group">رقم المجموعة</label>
+    <input type="text" id="edit-student-group" />
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-outline" id="btn-cancel-edit">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="btn-save-edit">حفظ التعديل</button>
     </div>
   </div>
+</div>
 
-  <!-- Firebase Realtime Database SDK (Compat for standalone HTML on GitHub Pages) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+  const DEFAULT_TEACHER_PASS = "o5609408";
+  let teacherPass = localStorage.getItem("bev_lab_teacher_pass") || DEFAULT_TEACHER_PASS;
+  const LAB_PATH = "beverage_insulation_lab";
+  const TOTAL_STAGES = 4;
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyAk-E7VTL24x1vl7FWwPRFPLErkEkBHWVE",
-      authDomain: "aaaa-de596.firebaseapp.com",
-      databaseURL: "https://aaaa-de596-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "aaaa-de596",
-      storageBucket: "aaaa-de596.firebasestorage.app",
-      messagingSenderId: "1900126037",
-      appId: "1:1900126037:web:658230e72b890fcc0b99dc",
-      measurementId: "G-CHSJLYMNBY"
-    };
+  let db = null;
+  let firebaseReady = false;
+  let cloudStudents = {};
+  let sessionState = {
+    sessionId: "default_session",
+    status: "waiting", // waiting | active | ended
+    maxStage: 1,
+    updatedAtTs: 0
+  };
 
-    let rtdb = null;
-    let studentsRef = null;
-    let pinRef = null;
-    let allSubmissions = [];
-    let selectedSubmissionId = null;
-    let privacyMode = false;
-    let targetEditId = null;
-    let targetDeleteId = null;
-    let teacherPin = '1234';
-    let statusFilter = 'all';
-    let groupFilter = 'all';
-    let syncDebounceTimer = null;
+  function handleIncomingControlState(incoming) {
+    if (!incoming || !incoming.status) return;
+    const prevSessionId = sessionState.sessionId;
+    const newSessionId = incoming.sessionId || prevSessionId;
 
-    function initCloud() {
-      const statusEl = document.getElementById('cloud-status');
-      try {
-        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-        rtdb = firebase.database(app);
-        studentsRef = rtdb.ref('rapid_dissolving/students');
-        pinRef = rtdb.ref('rapid_dissolving/settings/teacher_pin');
-
-        rtdb.ref('.info/connected').on('value', (snap) => {
-          if (snap.val() === true) {
-            statusEl.textContent = '🟢 متصل بقاعدة البيانات';
-          } else {
-            statusEl.textContent = '⏳ إعادة الاتصال بالقاعدة...';
-          }
-        });
-
-        listenToTeacherPin();
-        listenToSubmissions();
-      } catch (err) {
-        console.error("Firebase Realtime DB init error:", err);
-        statusEl.textContent = '⚠️ تعذر الاتصال بقاعدة البيانات';
+    // إذا بدأ المعلم حصة جديدة برقم جلسة مختلف: نُصفر إجابات الطالب مع الإبقاء على تسجيل دخوله في قاعة الانتظار
+    if (newSessionId && prevSessionId && newSessionId !== prevSessionId) {
+      cloudStudents = {};
+      selectedStudentKey = "";
+      if (state.studentName) {
+        const keepName = state.studentName;
+        const keepGroup = state.groupName;
+        const keepKey = state.studentKey;
+        state = getFreshStudentState();
+        state.studentName = keepName;
+        state.groupName = keepGroup;
+        state.studentKey = keepKey;
+        renderRankList();
+        renderSortList();
+        renderMCQGroup("s1-mcq-container", S1_QUESTIONS);
+        renderMCQGroup("s3-mcq-container", S3_QUESTIONS);
+        renderSimulation();
+        renderCupBuilder();
+        document.getElementById("short-pitch").value = "";
+        document.getElementById("final-banner").classList.add("hidden");
+        saveProgress();
       }
-    }
-
-    function listenToTeacherPin() {
-      if (!pinRef) return;
-      pinRef.on('value', (snapshot) => {
-        const val = snapshot.val();
-        if (val !== null && val !== undefined && String(val).trim() !== '') {
-          teacherPin = String(val).trim();
-        }
-      }, (error) => {
-        console.error("Read PIN error:", error);
-      });
-    }
-
-    function listenToSubmissions() {
-      if (!studentsRef) return;
-      studentsRef.on('value', (snapshot) => {
-        const list = [];
-        snapshot.forEach((childSnap) => {
-          const data = childSnap.val();
-          if (data && typeof data === 'object') {
-            list.push({ id: childSnap.key, ...data });
-          }
-        });
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        allSubmissions = list;
+      if (!document.getElementById("teacher-dashboard").classList.contains("hidden")) {
         renderTeacherDashboard();
-      }, (error) => {
-        console.error("Realtime DB snapshot error:", error);
-      });
-    }
-
-    // Student Session State
-    const studentSession = {
-      sessionId: '',
-      name: '',
-      group: '',
-      hypothesisChoice: '',
-      hypothesisReason: '',
-      trials: [],
-      independentVar: '',
-      dependentVar: '',
-      controlledVar: '',
-      crystallizationAnswer: '',
-      ownerPitch: '',
-      isCompleted: false,
-      startedAt: ''
-    };
-
-    // Calculate live completion percentage (25% -> 100%)
-    function calculateStudentProgress() {
-      if (!studentSession.name) return 0;
-      if (studentSession.isCompleted) return 100;
-
-      let pct = 25;
-
-      const hypChoice = document.getElementById('hyp-choice')?.value || studentSession.hypothesisChoice;
-      const hypReason = (document.getElementById('hyp-reason')?.value || studentSession.hypothesisReason || '').trim();
-      if (hypChoice) pct += 15;
-      if (hypReason.length >= 5) pct += 10;
-
-      const tCount = studentSession.trials.length;
-      if (tCount === 1) pct += 10;
-      else if (tCount === 2) pct += 18;
-      else if (tCount >= 3) pct += 25;
-
-      const ind = document.getElementById('ans-ind')?.value || '';
-      const dep = document.getElementById('ans-dep')?.value || '';
-      const ctrl = document.getElementById('ans-ctrl')?.value || '';
-      const cryst = (document.getElementById('ans-crystallization')?.value || '').trim();
-      const pitch = (document.getElementById('ans-pitch')?.value || '').trim();
-
-      if (ind && dep && ctrl) pct += 5;
-      if (cryst.length >= 8) pct += 5;
-      if (pitch.length >= 8) pct += 5;
-
-      return Math.min(90, pct);
-    }
-
-    function getCurrentStepLabel(pct, isCompleted) {
-      if (isCompleted || pct >= 100) return 'أنهى النشاط بالكامل';
-      if (pct >= 75) return 'المرحلة 3: التحليل والتفكير الناقد';
-      if (pct >= 50) return 'المرحلة 2: محاكاة التجربة';
-      return 'المرحلة 1: الفحص المجهري والفرضية';
-    }
-
-    // Real-time sync of student progress to Realtime Database
-    async function syncStudentProgress(immediate = false) {
-      if (!studentSession.sessionId || !studentSession.name) return;
-
-      const badge = document.getElementById('live-sync-badge');
-      if (badge) {
-        badge.style.display = 'inline-block';
-        badge.textContent = 'جاري المزامنة...';
       }
+    }
 
-      const executeSave = async () => {
-        const hypChoice = document.getElementById('hyp-choice')?.value || studentSession.hypothesisChoice || '';
-        const hypReason = (document.getElementById('hyp-reason')?.value || studentSession.hypothesisReason || '').trim();
-        const ind = document.getElementById('ans-ind')?.value || studentSession.independentVar || '';
-        const dep = document.getElementById('ans-dep')?.value || studentSession.dependentVar || '';
-        const ctrl = document.getElementById('ans-ctrl')?.value || studentSession.controlledVar || '';
-        const cryst = (document.getElementById('ans-crystallization')?.value || studentSession.crystallizationAnswer || '').trim();
-        const pitch = (document.getElementById('ans-pitch')?.value || studentSession.ownerPitch || '').trim();
+    sessionState = Object.assign({}, sessionState, incoming);
+    try {
+      localStorage.setItem("bev_lab_session_control", JSON.stringify(sessionState));
+    } catch (e) {}
+    applySessionStateToUI();
+  }
 
-        studentSession.hypothesisChoice = hypChoice;
-        studentSession.hypothesisReason = hypReason;
-        studentSession.independentVar = ind;
-        studentSession.dependentVar = dep;
-        studentSession.controlledVar = ctrl;
-        studentSession.crystallizationAnswer = cryst;
-        studentSession.ownerPitch = pitch;
+  function loadLocalSessionState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("bev_lab_session_control"));
+      if (saved && saved.status) sessionState = Object.assign(sessionState, saved);
+    } catch (e) {}
+  }
+  loadLocalSessionState();
 
-        const pct = calculateStudentProgress();
-        const fastestTrial = studentSession.trials.length > 0
-          ? studentSession.trials.reduce((min, t) => t.seconds < min ? t.seconds : min, studentSession.trials[0].seconds)
-          : 0;
-
-        const payload = {
-          studentName: studentSession.name,
-          studentGroup: studentSession.group,
-          hypothesisChoice: hypChoice,
-          hypothesisReason: hypReason,
-          trialsJson: JSON.stringify(studentSession.trials),
-          trialsCount: studentSession.trials.length,
-          fastestTime: fastestTrial,
-          independentVar: ind,
-          dependentVar: dep,
-          controlledVar: ctrl,
-          crystallizationAnswer: cryst,
-          ownerPitch: pitch,
-          completionPercent: pct,
-          isCompleted: studentSession.isCompleted,
-          currentStepLabel: getCurrentStepLabel(pct, studentSession.isCompleted),
-          submittedAt: studentSession.startedAt || new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
-          lastUpdated: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-          timestamp: Date.now()
-        };
-
-        try {
-          if (studentsRef) {
-            await studentsRef.child(studentSession.sessionId).update(payload);
-          } else {
-            const existingIdx = allSubmissions.findIndex(s => s.id === studentSession.sessionId);
-            if (existingIdx >= 0) {
-              allSubmissions[existingIdx] = { id: studentSession.sessionId, ...payload };
-            } else {
-              allSubmissions.unshift({ id: studentSession.sessionId, ...payload });
+  let bcChannel = null;
+  try {
+    if ("BroadcastChannel" in window) {
+      bcChannel = new BroadcastChannel("bev_lab_session_sync_v1");
+      bcChannel.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === "CONTROL_UPDATE" && ev.data.payload) {
+          handleIncomingControlState(ev.data.payload);
+        } else if (ev && ev.data && ev.data.type === "STUDENT_UPDATE" && ev.data.payload) {
+          const rec = ev.data.payload;
+          if (rec && rec.studentKey) {
+            cloudStudents[rec.studentKey] = rec;
+            if (!document.getElementById("teacher-dashboard").classList.contains("hidden")) {
+              renderTeacherDashboard();
             }
+          }
+        } else if (ev && ev.data && ev.data.type === "SESSION_RESET" && ev.data.payload) {
+          handleIncomingControlState(ev.data.payload);
+        }
+      };
+    }
+  } catch (e) {}
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "bev_lab_session_control" && e.newValue) {
+      try {
+        const parsed = JSON.parse(e.newValue);
+        if (parsed && parsed.status) {
+          handleIncomingControlState(parsed);
+        }
+      } catch (err) {}
+    } else if (e.key && e.key.startsWith("bev_lab_") && e.newValue) {
+      try {
+        const parsed = JSON.parse(e.newValue);
+        if (parsed && parsed.studentKey) {
+          cloudStudents[parsed.studentKey] = parsed;
+          if (!document.getElementById("teacher-dashboard").classList.contains("hidden")) {
             renderTeacherDashboard();
           }
-          if (badge) badge.textContent = `تم الحفظ تلقائيًا (${pct}%) ✓`;
-        } catch (err) {
-          console.error("Auto-sync error:", err);
-          if (badge) badge.textContent = '⚠️ تعذر المزامنة';
         }
-      };
-
-      if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
-      if (immediate) {
-        await executeSave();
-      } else {
-        syncDebounceTimer = setTimeout(executeSave, 600);
-      }
+      } catch (err) {}
     }
+  });
 
-    function showView(viewId) {
-      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  // مراقبة دورية سريعة للتزامن المحلي بين التبويبات كل 400ms
+  setInterval(() => {
+    try {
+      const raw = localStorage.getItem("bev_lab_session_control");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          parsed.status &&
+          (
+            parsed.status !== sessionState.status ||
+            parsed.maxStage !== sessionState.maxStage ||
+            parsed.sessionId !== sessionState.sessionId ||
+            (parsed.updatedAtTs || 0) > (sessionState.updatedAtTs || 0)
+          )
+        ) {
+          handleIncomingControlState(parsed);
+        }
+      }
+    } catch (e) {}
+  }, 400);
+
+  function persistSessionState(newPartial) {
+    sessionState = Object.assign({}, sessionState, newPartial, { updatedAtTs: Date.now() });
+    try {
+      localStorage.setItem("bev_lab_session_control", JSON.stringify(sessionState));
+    } catch (e) {}
+    try {
+      bcChannel?.postMessage({ type: "CONTROL_UPDATE", payload: sessionState });
+    } catch (e) {}
+    if (firebaseReady && db) {
+      db.ref(LAB_PATH + "/control").set(sessionState).catch(() => {});
     }
+    applySessionStateToUI();
+  }
 
-    window.startLabSession = async function() {
-      const nameVal = document.getElementById('student-name-input').value.trim();
-      const groupVal = document.getElementById('student-group-input').value.trim();
-      const errEl = document.getElementById('login-error');
+  try {
+    if (window.firebase && firebase.apps !== undefined) {
+      const app = firebase.initializeApp({
+        databaseURL: "https://aaaa-de596-default-rtdb.firebaseio.com"
+      });
+      db = app.database();
+      firebaseReady = true;
 
-      if (!nameVal) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'يرجى إدخال اسمك الكامل أولاً للتمكن من دخول المختبر.';
-        return;
-      }
+      db.ref(LAB_PATH + "/control").on("value", snap => {
+        const val = snap.val();
+        if (val && val.status) {
+          handleIncomingControlState(val);
+        }
+      }, () => {});
 
-      if (!groupVal || isNaN(Number(groupVal)) || Number(groupVal) < 1) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'يرجى إدخال رقم المجموعة (رقم صحيح مثل 1 أو 2).';
-        return;
-      }
+      db.ref(LAB_PATH + "/students").on("value", snap => {
+        cloudStudents = snap.val() || {};
+        if (!document.getElementById("teacher-dashboard").classList.contains("hidden")) {
+          renderTeacherDashboard();
+        }
+      }, () => {});
+    }
+  } catch (e) {
+    firebaseReady = false;
+  }
 
-      errEl.style.display = 'none';
-      const btn = document.getElementById('start-lab-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري تسجيل الدخول...';
+  const MATERIALS = [
+    { id: "foam", name: "رغوة عازلة (فقاعات هوائية)", kHot: 0.14, kIced: 0.15 },
+    { id: "wool", name: "صوف / لباد سميك", kHot: 0.22, kIced: 0.23 },
+    { id: "foil", name: "ورق ألومنيوم لامع", kHot: 0.42, kIced: 0.40 },
+    { id: "bare", name: "فنجان زجاجي/معدني دون عازل", kHot: 0.68, kIced: 0.65 }
+  ];
 
-      studentSession.sessionId = 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      studentSession.name = nameVal;
-      studentSession.group = String(Number(groupVal));
-      studentSession.startedAt = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-      studentSession.isCompleted = false;
+  const SORT_ITEMS = [
+    { id: "v1", label: "نوع المادة العازلة المحيطة بالفنجان", answer: "ind" },
+    { id: "v2", label: "درجة حرارة القهوة المقيسة بميزان الحرارة", answer: "dep" },
+    { id: "v3", label: "درجة الحرارة الابتدائية وحجم القهوة في كل فنجان", answer: "ctrl" },
+    { id: "v4", label: "الفترات الزمنية لأخذ القياسات (كل 5 دقائق)", answer: "ctrl" }
+  ];
 
-      document.getElementById('top-student-info').innerHTML = `
-        <span>👨‍🔬 الباحث: <strong>${escapeHtml(studentSession.name)}</strong></span>
-        <span class="tag">مجموعة ${escapeHtml(studentSession.group)}</span>
+  const S1_QUESTIONS = [
+    {
+      id: "s1q1",
+      title: "١. لماذا يُعدّ التزام الاختبار العادل ضروريًا في هذا التقصي؟",
+      options: [
+        "للتأكد أن الفرق في الحرارة ناتج عن المادة العازلة وحدها",
+        "لتنتهي التجربة في وقت أسرع فقط",
+        "لتغيير حجم الفنجان ونوع القهوة في كل مرة"
+      ],
+      correct: 0,
+      explain: "صحيح! تثبيت جميع العوامل عدا المادة العازلة يثبت أن النتيجة سببها العازل فقط."
+    },
+    {
+      id: "s1q2",
+      title: "٢. هل يجب أن تتماثل درجة الحرارة في كل فنجان عند بدء التقصي؟",
+      options: [
+        "نعم، لتكون نقطة البداية متساوية عند المقارنة",
+        "لا، يُفضّل أن يبدأ كل فنجان بدرجة مختلفة",
+        "فقط في القهوة المثلجة دون الساخنة"
+      ],
+      correct: 0,
+      explain: "أحسنت! تساوي درجة البداية شرط أساسي للاختبار العادل."
+    }
+  ];
+
+  const S3_QUESTIONS = [
+    {
+      id: "s3q1",
+      title: "١. من الرسم البياني: أي الفناجين فقد أو اكتسب الحرارة بأسرع معدل؟",
+      options: [
+        "الفنجان دون عازل (منحناه الأكثر انحدارًا)",
+        "فنجان الرغوة العازلة",
+        "فنجان الصوف السميك"
+      ],
+      correct: 0,
+      explain: "ممتاز! غياب العازل يسمح بانتقال الحرارة بسرعة بين القهوة والهواء المحيط."
+    },
+    {
+      id: "s3q2",
+      title: "٢. ما الخاصية المشتركة لأفضل المواد العازلة للحرارة (مثل الرغوة والصوف)؟",
+      options: [
+        "تحتجز جيوبًا هوائية صغيرة تبطئ انتقال الحرارة",
+        "توصل الحرارة بسرعة عالية جدًا",
+        "تزيد من تبخر السائل بسرعة"
+      ],
+      correct: 0,
+      explain: "صحيح! الهواء المحبوس داخل المسام رديء التوصيل للحرارة."
+    },
+    {
+      id: "s3q3",
+      title: "٣. (تطوير إضافي) هل المادة التي حفظت القهوة ساخنة تحفظ القهوة المثلجة باردة أيضًا؟",
+      options: [
+        "نعم، لأن العازل يبطئ انتقال الحرارة في الاتجاهين (من الداخل للخارج والعكس)",
+        "لا، العازل يعمل مع المشروبات الساخنة فقط",
+        "نعم، لأن المادة العازلة تنتج برودة ذاتية"
+      ],
+      correct: 0,
+      explain: "رائع! العازل الجيد يقاوم تسرب الحرارة من القهوة الساخنة للخارج، ويقاوم دخول حرارة الجو الحار للقهوة المثلجة."
+    },
+    {
+      id: "s3q4",
+      title: "٤. (تحدِّ نفسك) كيف نساعد الناس على البقاء دافئين شتاءً ومعتدلين صيفًا بنفس المبدأ؟",
+      options: [
+        "ارتداء طبقات ملابس تحتجز الهواء شتاءً، وعزل المباني حراريًا صيفًا وشتاءً",
+        "استخدام أوانٍ معدنية مكشوفة في كل الفصول",
+        "فتح النوافذ أثناء تشغيل التكييف أو التدفئة"
+      ],
+      correct: 0,
+      explain: "إجابة دقيقة! العزل الحراري يقلل تبادل الحرارة مع البيئة في الحالتين."
+    }
+  ];
+
+  const CUP_PARTS = [
+    {
+      key: "insulator",
+      label: "١. طبقة العزل المحيطة بالفنجان",
+      choices: ["جدار مزدوج مملوء برغوة عازلة", "طبقة صوف/لباد سميكة قابلة للإزالة", "فنجان معدني مفرد دون عازل"]
+    },
+    {
+      key: "shape",
+      label: "٢. شكل الفنجان وحجمه",
+      choices: ["أسطواني متوسط بفتحة علوية ضيقة تقلل فقد الحرارة", "طبق واسع ومفتوح جدًا من الأعلى"]
+    },
+    {
+      key: "safety",
+      label: "٣. ميزة الأمان وصداقة الأطفال",
+      choices: ["غطاء محكم مانع للانسكاب + سطح خارجي بارد الملمس", "فنجان زجاجي رقيق دون غطاء"]
+    },
+    {
+      key: "season",
+      label: "٤. ملاءمة الفنجان للمقهى",
+      choices: ["يحفظ الساخن شتاءً والمثلج صيفًا", "يصلح لمشروب واحد فقط لمدة دقيقتين"]
+    }
+  ];
+
+  const STAGE_NAMES = {
+    1: "المحطة ١: التوقع والاختبار العادل",
+    2: "المحطة ٢: مختبر المحاكاة الحرارية",
+    3: "المحطة ٣: تحديات المقهى والتحليل",
+    4: "المحطة ٤: مصمم الفنجان المثالي"
+  };
+
+  function getFreshStudentState() {
+    const s = {
+      studentKey: "",
+      studentName: "",
+      groupName: "",
+      activeStation: "s1",
+      currentStageLabel: STAGE_NAMES[1],
+      rankedIds: ["foam", "wool", "foil", "bare"],
+      sortAnswers: {},
+      mcqAnswers: {},
+      simMode: "hot",
+      simMinute: 0,
+      testedHot: false,
+      testedIced: false,
+      readings: { hot: {}, iced: {} },
+      cupDesign: {
+        insulator: "جدار مزدوج مملوء برغوة عازلة",
+        shape: "أسطواني متوسط بفتحة علوية ضيقة تقلل فقد الحرارة",
+        safety: "غطاء محكم مانع للانسكاب + سطح خارجي بارد الملمس",
+        season: "يحفظ الساخن شتاءً والمثلج صيفًا"
+      },
+      shortPitch: "",
+      completed: false,
+      updatedAt: ""
+    };
+    MATERIALS.forEach(m => {
+      s.readings.hot[m.id] = [85];
+      s.readings.iced[m.id] = [4];
+    });
+    return s;
+  }
+
+  let state = getFreshStudentState();
+
+  function resetReadingsForMode(mode) {
+    const startT = mode === "hot" ? 85 : 4;
+    MATERIALS.forEach(m => {
+      state.readings[mode][m.id] = [startT];
+    });
+  }
+
+  function computeTemp(mat, mode, min) {
+    const steps = min / 5;
+    if (mode === "hot") {
+      const decay = Math.pow(1 - mat.kHot * 0.42, steps);
+      return Number((22 + (85 - 22) * decay).toFixed(1));
+    } else {
+      const rise = Math.pow(1 - mat.kIced * 0.42, steps);
+      return Number((34 - (34 - 4) * rise).toFixed(1));
+    }
+  }
+
+  let dragFromIdx = null;
+  function renderRankList() {
+    const list = document.getElementById("rank-list");
+    list.innerHTML = "";
+    state.rankedIds.forEach((id, idx) => {
+      const mat = MATERIALS.find(m => m.id === id);
+      const item = document.createElement("div");
+      item.className = "rank-item";
+      item.draggable = true;
+      item.innerHTML = `
+        <span><strong>${idx + 1}.</strong> ${mat.name}</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="pill-btn" ${idx === 0 ? "disabled" : ""} onclick="moveRank(${idx}, -1)">▲</button>
+          <button type="button" class="pill-btn" ${idx === state.rankedIds.length - 1 ? "disabled" : ""} onclick="moveRank(${idx}, 1)">▼</button>
+        </div>
       `;
-
-      await syncStudentProgress(true);
-      btn.disabled = false;
-      btn.textContent = '🚀 ابدأ المختبر التفاعلي';
-      showView('view-lab');
-    };
-
-    function attachLiveStudentListeners() {
-      ['hyp-choice', 'ans-ind', 'ans-dep', 'ans-ctrl'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('change', () => syncStudentProgress(true));
+      item.addEventListener("dragstart", () => { dragFromIdx = idx; item.classList.add("dragging"); });
+      item.addEventListener("dragend", () => item.classList.remove("dragging"));
+      item.addEventListener("dragover", e => e.preventDefault());
+      item.addEventListener("drop", e => {
+        e.preventDefault();
+        if (dragFromIdx === null || dragFromIdx === idx) return;
+        const copy = [...state.rankedIds];
+        const [moved] = copy.splice(dragFromIdx, 1);
+        copy.splice(idx, 0, moved);
+        state.rankedIds = copy;
+        dragFromIdx = null;
+        renderRankList();
+        saveProgress();
       });
-      ['hyp-reason', 'ans-crystallization', 'ans-pitch'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => syncStudentProgress(false));
-      });
-    }
+      list.appendChild(item);
+    });
+  }
 
-    window.switchStage = function(num) {
-      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('stage-' + num).classList.add('active');
-      document.getElementById('tab-' + num).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+  window.moveRank = function(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= state.rankedIds.length) return;
+    const copy = [...state.rankedIds];
+    [copy[idx], copy[target]] = [copy[target], copy[idx]];
+    state.rankedIds = copy;
+    renderRankList();
+    saveProgress();
+  };
 
-    window.goToStage2 = async function() {
-      const choice = document.getElementById('hyp-choice').value;
-      const reason = document.getElementById('hyp-reason').value.trim();
-      const err = document.getElementById('s1-error');
+  function renderSortList() {
+    const container = document.getElementById("variables-sort-list");
+    container.innerHTML = "";
+    SORT_ITEMS.forEach(item => {
+      const chosen = state.sortAnswers[item.id] || "";
+      const isOk = chosen && chosen === item.answer;
+      const box = document.createElement("div");
+      box.className = "sort-card";
+      box.innerHTML = `
+        <div style="font-weight:600; font-size:0.92rem;">${item.label}</div>
+        <div class="sort-pills">
+          <button type="button" class="pill-btn ${chosen === "ind" ? "active-ind" : ""}" onclick="setSort('${item.id}','ind')">متغير مستقل</button>
+          <button type="button" class="pill-btn ${chosen === "dep" ? "active-dep" : ""}" onclick="setSort('${item.id}','dep')">متغير تابع</button>
+          <button type="button" class="pill-btn ${chosen === "ctrl" ? "active-ctrl" : ""}" onclick="setSort('${item.id}','ctrl')">عامل ثابت (ضابط)</button>
+        </div>
+        ${chosen ? `<div class="feedback-pill ${isOk ? "fb-ok" : "fb-bad"}">${isOk ? "✓ تصنيف صحيح" : "✗ أعد التفكير في دور هذا العامل"}</div>` : ""}
+      `;
+      container.appendChild(box);
+    });
+  }
 
-      if (!choice || reason.length < 5) {
-        err.style.display = 'block';
-        err.textContent = 'يرجى اختيار فرضيتك وكتابة تبرير علمي مختصر قبل الانتقال للمحاكاة.';
-        return;
-      }
-      err.style.display = 'none';
-      studentSession.hypothesisChoice = choice;
-      studentSession.hypothesisReason = reason;
-      await syncStudentProgress(true);
-      switchStage(2);
-    };
+  window.setSort = function(itemId, val) {
+    state.sortAnswers[itemId] = val;
+    renderSortList();
+    saveProgress();
+  };
 
-    window.goToStage3 = async function() {
-      const err = document.getElementById('s2-error');
-      if (studentSession.trials.length < 3) {
-        err.style.display = 'block';
-        err.textContent = `لقد سجلت ${studentSession.trials.length} محاولة فقط. يرجى تنفيذ 3 محاولات على الأقل للمقارنة العادلة.`;
-        return;
-      }
-      err.style.display = 'none';
-      await syncStudentProgress(true);
-      switchStage(3);
-    };
-
-    const simState = {
-      size: 'coarse',
-      temp: 'warm',
-      stir: 'slow',
-      running: false,
-      timerId: null
-    };
-
-    const labelsMap = {
-      size: { cube: 'مكعب سكر', coarse: 'سكر خشن', powder: 'سكر ناعم' },
-      temp: { cold: 'بارد (10°م)', warm: 'دافئ (45°م)', hot: 'ساخن (85°م)' },
-      stir: { none: 'بدون تحريك', slow: 'تحريك بطيء', fast: 'تحريك سريع' }
-    };
-
-    window.selectPill = function(group, val, el) {
-      if (simState.running) return;
-      simState[group] = val;
-      document.querySelectorAll('#pill-' + group + ' .pill-option').forEach(p => p.classList.remove('selected'));
-      el.classList.add('selected');
-      updateBeakerVisuals();
-    };
-
-    function updateBeakerVisuals() {
-      const liq = document.getElementById('liquid-el');
-      const steam = document.getElementById('steam-indicator');
-      const sugar = document.getElementById('sugar-el');
-
-      liq.className = 'liquid ' + simState.temp;
-      steam.textContent = simState.temp === 'hot' ? '♨ ♨ ♨' : (simState.temp === 'warm' ? '♨' : '❄');
-
-      sugar.style.opacity = '1';
-      sugar.style.transform = 'translateX(-50%) scale(1)';
-      if (simState.size === 'cube') {
-        sugar.style.width = '44px';
-        sugar.style.height = '44px';
-        sugar.style.borderRadius = '6px';
-      } else if (simState.size === 'coarse') {
-        sugar.style.width = '90px';
-        sugar.style.height = '26px';
-        sugar.style.borderRadius = '50% 50% 12px 12px';
-      } else {
-        sugar.style.width = '115px';
-        sugar.style.height = '16px';
-        sugar.style.borderRadius = '50% 50% 8px 8px';
-      }
-    }
-
-    function calculateTargetSeconds() {
-      const sizeFactor = { cube: 1.7, coarse: 1.0, powder: 0.55 }[simState.size];
-      const tempFactor = { cold: 1.8, warm: 1.0, hot: 0.5 }[simState.temp];
-      const stirFactor = { none: 2.2, slow: 1.0, fast: 0.45 }[simState.stir];
-      const base = 12.0;
-      return Math.max(1.8, +(base * sizeFactor * tempFactor * stirFactor).toFixed(1));
-    }
-
-    window.runSimulation = function() {
-      if (simState.running) return;
-      simState.running = true;
-      updateBeakerVisuals();
-
-      const totalSec = calculateTargetSeconds();
-      const visualDurationMs = Math.min(7500, Math.max(1800, totalSec * 240));
-      const startTime = performance.now();
-
-      const spoon = document.getElementById('spoon-el');
-      const sugar = document.getElementById('sugar-el');
-      const timerText = document.getElementById('timer-text');
-      const statusText = document.getElementById('sim-status');
-      const runBtn = document.getElementById('run-btn');
-
-      runBtn.disabled = true;
-      statusText.textContent = 'جاري رصد اختفاء دقائق السكر في السائل...';
-
-      if (simState.stir !== 'none') {
-        spoon.classList.add('stirring');
-        spoon.style.animationDuration = simState.stir === 'fast' ? '0.22s' : '0.6s';
-      }
-
-      simState.timerId = requestAnimationFrame(function step(now) {
-        const elapsedMs = now - startTime;
-        const progress = Math.min(1, elapsedMs / visualDurationMs);
-        const currentSimSec = (progress * totalSec).toFixed(1);
-
-        timerText.textContent = currentSimSec + ' ث';
-        sugar.style.transform = `translateX(-50%) scale(${1 - progress * 0.85})`;
-        sugar.style.opacity = `${1 - progress}`;
-
-        if (progress < 1) {
-          simState.timerId = requestAnimationFrame(step);
-        } else {
-          simState.running = false;
-          runBtn.disabled = false;
-          spoon.classList.remove('stirring');
-          statusText.textContent = `اكتمل الذوبان في ${totalSec} ثانية! سُجلت المحاولة في الجدول.`;
-          recordTrial(totalSec);
+  function renderMCQGroup(containerId, questions) {
+    const wrap = document.getElementById(containerId);
+    wrap.innerHTML = "";
+    questions.forEach(q => {
+      const picked = state.mcqAnswers[q.id];
+      const div = document.createElement("div");
+      div.className = "choice-group";
+      const optsHtml = q.options.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (picked !== undefined) {
+          if (idx === q.correct) cls += " correct";
+          else if (idx === picked) cls += " wrong";
         }
-      });
-    };
+        return `<button type="button" class="${cls}" onclick="pickMCQ('${q.id}', ${idx}, '${containerId}')">${opt}</button>`;
+      }).join("");
 
-    window.resetSimulation = function() {
-      if (simState.timerId) cancelAnimationFrame(simState.timerId);
-      simState.running = false;
-      document.getElementById('run-btn').disabled = false;
-      document.getElementById('spoon-el').classList.remove('stirring');
-      document.getElementById('timer-text').textContent = '0.0 ث';
-      document.getElementById('sim-status').textContent = 'تمت إعادة الضبط. اختر المتغيرات ثم ابدأ.';
-      updateBeakerVisuals();
-    };
+      const fbHtml = picked !== undefined
+        ? `<div class="feedback-pill ${picked === q.correct ? "fb-ok" : "fb-bad"}">${picked === q.correct ? "✓ " + q.explain : "✗ إجابة غير دقيقة — لاحظ الخيار الصحيح باللون الأخضر."}</div>`
+        : "";
 
-    function recordTrial(seconds) {
-      const trialObj = {
-        num: studentSession.trials.length + 1,
-        size: labelsMap.size[simState.size],
-        temp: labelsMap.temp[simState.temp],
-        stir: labelsMap.stir[simState.stir],
-        seconds: seconds
-      };
-      studentSession.trials.push(trialObj);
-      renderTrialsTable();
-      syncStudentProgress(true);
-    }
+      div.innerHTML = `<div class="choice-title">${q.title}</div><div class="choice-options">${optsHtml}</div>${fbHtml}`;
+      wrap.appendChild(div);
+    });
+  }
 
-    function renderTrialsTable() {
-      const tbody = document.getElementById('results-body');
-      document.getElementById('trial-counter').textContent = studentSession.trials.length;
-      if (studentSession.trials.length === 0) {
-        tbody.innerHTML = `<tr id="empty-row"><td colspan="5" style="color: var(--text-muted);">لم يتم تسجيل أي محاولة بعد. نفّذ 3 محاولات على الأقل!</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = studentSession.trials.map(t => `
-        <tr>
-          <td><strong>#${t.num}</strong></td>
-          <td>${t.size}</td>
-          <td>${t.temp}</td>
-          <td>${t.stir}</td>
-          <td><strong>${t.seconds} ثانية</strong></td>
-        </tr>
-      `).join('');
-    }
+  window.pickMCQ = function(qId, idx, containerId) {
+    state.mcqAnswers[qId] = idx;
+    if (containerId === "s1-mcq-container") renderMCQGroup("s1-mcq-container", S1_QUESTIONS);
+    else renderMCQGroup("s3-mcq-container", S3_QUESTIONS);
+    saveProgress();
+  };
 
-    window.clearTable = function() {
-      studentSession.trials = [];
-      renderTrialsTable();
-      syncStudentProgress(true);
-    };
+  function renderSimulation() {
+    const mode = state.simMode;
+    const isHot = mode === "hot";
+    document.getElementById("sim-time").textContent = state.simMinute;
+    document.getElementById("btn-sim-step").disabled = state.simMinute >= 15;
 
-    window.submitStudentWork = async function() {
-      const ind = document.getElementById('ans-ind').value;
-      const dep = document.getElementById('ans-dep').value;
-      const ctrl = document.getElementById('ans-ctrl').value;
-      const cryst = document.getElementById('ans-crystallization').value.trim();
-      const pitch = document.getElementById('ans-pitch').value.trim();
-      const err = document.getElementById('s3-error');
-
-      if (!ind || !dep || !ctrl || cryst.length < 8 || pitch.length < 8) {
-        err.style.display = 'block';
-        err.textContent = 'يرجى استكمال جميع أسئلة التحليل والتفكير الناقد والتوصية قبل الإرسال.';
-        return;
-      }
-
-      err.style.display = 'none';
-      const btn = document.getElementById('submit-all-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري حفظ وإرسال إجاباتك...';
-
-      studentSession.isCompleted = true;
-
-      try {
-        await syncStudentProgress(true);
-        document.getElementById('thanks-summary').textContent =
-          `شكرًا لك يا ${studentSession.name} (مجموعة ${studentSession.group})! اكتمل ملفك بنسبة 100% وظهر باللون الأخضر في لوحة المعلم.`;
-        showView('view-thanks');
-      } catch (e) {
-        console.error("Save error:", e);
-        studentSession.isCompleted = false;
-        err.style.display = 'block';
-        err.textContent = 'حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '✅ إنهاء وإرسال الإجابات للمعلم';
-      }
-    };
-
-    window.openPinModal = function() {
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-error').style.display = 'none';
-      document.getElementById('pin-modal').classList.add('open');
-      setTimeout(() => document.getElementById('pin-input').focus(), 100);
-    };
-
-    window.closePinModal = function() {
-      document.getElementById('pin-modal').classList.remove('open');
-    };
-
-    window.verifyTeacherPin = function() {
-      const pin = document.getElementById('pin-input').value.trim();
-      if (pin === teacherPin) {
-        closePinModal();
-        renderTeacherDashboard();
-        showView('view-teacher');
-      } else {
-        document.getElementById('pin-error').style.display = 'block';
-      }
-    };
-
-    document.getElementById('pin-input').addEventListener('keyup', (e) => {
-      if (e.key === 'Enter') verifyTeacherPin();
+    const grid = document.getElementById("sim-cups-grid");
+    grid.innerHTML = "";
+    MATERIALS.forEach(m => {
+      const arr = state.readings[mode][m.id] || [isHot ? 85 : 4];
+      const cur = arr[arr.length - 1];
+      const liquid = isHot ? "#7c2d12" : "#0284c7";
+      const jacket = m.id === "foam" ? "#fde047" : m.id === "wool" ? "#d97706" : m.id === "foil" ? "#94a3b8" : "#f8fafc";
+      const card = document.createElement("div");
+      card.className = "cup-card";
+      card.innerHTML = `
+        <div style="font-weight:700; font-size:0.94rem;">${m.name}</div>
+        <svg width="84" height="88" viewBox="0 0 84 88" style="margin:6px 0;">
+          <rect x="14" y="18" width="56" height="58" rx="10" fill="${jacket}" stroke="#334155" stroke-width="2.5"/>
+          <rect x="20" y="30" width="44" height="38" rx="6" fill="${liquid}" opacity="0.9"/>
+        </svg>
+        <div class="temp-readout ${isHot ? "hot-text" : "iced-text"}">${cur}°C</div>
+        <small style="color:var(--muted);">البداية: ${isHot ? "85°C" : "4°C"}</small>
+      `;
+      grid.appendChild(card);
     });
 
-    window.openChangePinModal = function() {
-      document.getElementById('new-pin-input').value = '';
-      document.getElementById('confirm-new-pin-input').value = '';
-      document.getElementById('change-pin-error').style.display = 'none';
-      document.getElementById('change-pin-modal').classList.add('open');
-      setTimeout(() => document.getElementById('new-pin-input').focus(), 100);
-    };
-
-    window.closeChangePinModal = function() {
-      document.getElementById('change-pin-modal').classList.remove('open');
-    };
-
-    window.saveNewTeacherPin = async function() {
-      const p1 = document.getElementById('new-pin-input').value.trim();
-      const p2 = document.getElementById('confirm-new-pin-input').value.trim();
-      const errEl = document.getElementById('change-pin-error');
-
-      if (p1.length < 4) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'يجب أن يتكون الرمز من 4 خانات على الأقل.';
-        return;
-      }
-      if (p1 !== p2) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'الرمزان غير متطابقين.';
-        return;
-      }
-
-      const btn = document.getElementById('save-pin-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري الحفظ...';
-
-      try {
-        teacherPin = p1;
-        if (pinRef) {
-          await pinRef.set(p1);
-        }
-        closeChangePinModal();
-        showTeacherToast('تم تغيير رمز دخول لوحة المعلم وحفظه في قاعدة البيانات بنجاح.');
-      } catch (e) {
-        console.error("Save PIN error:", e);
-        errEl.style.display = 'block';
-        errEl.textContent = 'تعذر حفظ الرمز السري، حاول مرة أخرى.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 حفظ الرمز';
-      }
-    };
-
-    window.exitTeacherView = function() {
-      if (studentSession.name) {
-        showView('view-lab');
-      } else {
-        showView('view-login');
-      }
-    };
-
-    window.setStatusFilter = function(val) {
-      statusFilter = val;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      const activeChip = document.getElementById('filter-status-' + val);
-      if (activeChip) activeChip.classList.add('active');
-      renderTeacherDashboard();
-    };
-
-    window.setGroupFilter = function(val) {
-      groupFilter = val;
-      renderTeacherDashboard();
-    };
-
-    function updateGroupDropdown() {
-      const select = document.getElementById('filter-group-select');
-      if (!select) return;
-      const groups = [...new Set(allSubmissions.map(s => String(s.studentGroup || '').trim()).filter(Boolean))]
-        .sort((a, b) => Number(a) - Number(b));
-      const currentVal = groupFilter;
-      select.innerHTML = `<option value="all">جميع المجموعات (${groups.length})</option>` +
-        groups.map(g => `<option value="${escapeHtml(g)}">مجموعة ${escapeHtml(g)}</option>`).join('');
-      select.value = groups.includes(currentVal) ? currentVal : 'all';
-      if (select.value === 'all') groupFilter = 'all';
-    }
-
-    function renderTeacherDashboard() {
-      const totalCount = allSubmissions.length;
-      const completedList = allSubmissions.filter(s => s.isCompleted || Number(s.completionPercent) >= 100);
-      const inProgressCount = totalCount - completedList.length;
-
-      document.getElementById('stat-total-students').textContent = totalCount;
-      document.getElementById('stat-completed-students').textContent = completedList.length;
-      document.getElementById('stat-inprogress-students').textContent = inProgressCount;
-
-      const withFastest = allSubmissions.filter(s => Number(s.fastestTime) > 0);
-      if (withFastest.length > 0) {
-        const sumFastest = withFastest.reduce((acc, s) => acc + Number(s.fastestTime), 0);
-        document.getElementById('stat-avg-fastest').textContent = (sumFastest / withFastest.length).toFixed(1) + ' ث';
-      } else {
-        document.getElementById('stat-avg-fastest').textContent = '—';
-      }
-
-      updateGroupDropdown();
-
-      const filteredSubmissions = allSubmissions.filter(s => {
-        const isDone = Boolean(s.isCompleted || Number(s.completionPercent) >= 100);
-        if (statusFilter === 'completed' && !isDone) return false;
-        if (statusFilter === 'inprogress' && isDone) return false;
-        if (groupFilter !== 'all' && String(s.studentGroup || '') !== groupFilter) return false;
-        return true;
-      });
-
-      document.getElementById('list-count').textContent = filteredSubmissions.length;
-
-      const listContainer = document.getElementById('students-list-container');
-      if (filteredSubmissions.length === 0) {
-        listContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">لا يوجد طلاب يطابقون التصفية الحالية.</div>`;
-        return;
-      }
-
-      if (!selectedSubmissionId || !filteredSubmissions.some(s => s.id === selectedSubmissionId)) {
-        selectedSubmissionId = filteredSubmissions[0].id;
-      }
-
-      listContainer.innerHTML = filteredSubmissions.map((sub) => {
-        const globalIdx = allSubmissions.findIndex(item => item.id === sub.id);
-        const displayName = privacyMode ? `طالب #${globalIdx + 1}` : escapeHtml(sub.studentName);
-        const groupNum = escapeHtml(sub.studentGroup || '—');
-        const pct = sub.isCompleted ? 100 : (Number(sub.completionPercent) || 25);
-        const isDone = pct >= 100;
-
-        const badgeHtml = isDone
-          ? `<span class="progress-pill completed">✓ ${pct}% مكتمل</span>`
-          : `<span class="progress-pill in-progress"><span class="pulse-dot"></span>${pct}% قيد التنفيذ</span>`;
-
-        const barColor = isDone ? '#16a34a' : '#dc2626';
-
-        return `
-        <div class="student-row-wrapper ${sub.id === selectedSubmissionId ? 'selected' : ''}">
-          <button class="student-row-main" onclick="selectStudentDetail('${sub.id}')">
-            <div style="width: 100%;">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <div style="font-weight: 800; color: var(--text-main);">
-                  ${displayName} <span class="group-badge">مجموعة ${groupNum}</span>
-                </div>
-                ${badgeHtml}
-              </div>
-              <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 3px;">
-                ${escapeHtml(sub.currentStepLabel || 'في المختبر')} • ${escapeHtml(sub.lastUpdated || sub.submittedAt || '')}
-              </div>
-              <div class="mini-progress-track">
-                <div class="mini-progress-fill" style="width: ${pct}%; background-color: ${barColor};"></div>
-              </div>
-            </div>
-          </button>
-          <div class="row-actions">
-            <button class="icon-action-btn edit" title="تعديل الاسم ورقم المجموعة" onclick="openEditStudentModal('${sub.id}')">✏️</button>
-            <button class="icon-action-btn delete" title="حذف الطالب من القائمة" onclick="openDeleteStudentModal('${sub.id}')">🗑️</button>
-          </div>
-        </div>
+    const tbody = document.getElementById("sim-table-body");
+    tbody.innerHTML = "";
+    MATERIALS.forEach(m => {
+      const arr = state.readings[mode][m.id] || [];
+      const first = arr[0] ?? (isHot ? 85 : 4);
+      const last = arr[arr.length - 1] ?? first;
+      const diff = Math.abs(Number((last - first).toFixed(1)));
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${m.name}</strong></td>
+        <td>${isHot ? "ساخنة" : "مثلجة"}</td>
+        <td>${arr[0] ?? "—"}</td>
+        <td>${arr[1] ?? "—"}</td>
+        <td>${arr[2] ?? "—"}</td>
+        <td>${arr[3] ?? "—"}</td>
+        <td><strong>${diff}°C</strong></td>
       `;
-      }).join('');
+      tbody.appendChild(tr);
+    });
 
-      renderStudentDetailCard();
+    drawChart();
+  }
+
+  function drawChart() {
+    const canvas = document.getElementById("temp-chart");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 52, padR = 24, padT = 20, padB = 36;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const colors = ["#d97706", "#0f766e", "#475569", "#dc2626"];
+
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    for (let y = 0; y <= 90; y += 15) {
+      const py = padT + plotH - (y / 95) * plotH;
+      ctx.beginPath();
+      ctx.moveTo(padL, py);
+      ctx.lineTo(w - padR, py);
+      ctx.stroke();
+      ctx.fillStyle = "#475569";
+      ctx.font = "12px sans-serif";
+      ctx.fillText(y + "°", 14, py + 4);
     }
 
-    window.selectStudentDetail = function(id) {
-      selectedSubmissionId = id;
-      renderTeacherDashboard();
-    };
+    [0, 5, 10, 15].forEach((t, i) => {
+      const px = padL + (i / 3) * plotW;
+      ctx.fillStyle = "#475569";
+      ctx.fillText(t + " د", px - 10, h - 12);
+    });
 
-    window.togglePrivacyMode = function() {
-      privacyMode = !privacyMode;
-      const btn = document.getElementById('privacy-toggle-btn');
-      if (privacyMode) {
-        btn.textContent = '🙈 وضع الخصوصية: مُفعّل';
-        btn.classList.add('privacy-active-btn');
-        showTeacherToast('تم تفعيل وضع الخصوصية: الأسماء مخفية الآن مع إبقاء أرقام المجموعات ظاهرة.');
-      } else {
-        btn.textContent = '👁️ وضع الخصوصية: متوقف';
-        btn.classList.remove('privacy-active-btn');
-        showTeacherToast('تم إيقاف وضع الخصوصية وإظهار أسماء الطلاب.');
+    MATERIALS.forEach((m, idx) => {
+      const series = state.readings[state.simMode][m.id] || [];
+      if (!series.length) return;
+      ctx.strokeStyle = colors[idx];
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      series.forEach((val, i) => {
+        const px = padL + (i / 3) * plotW;
+        const py = padT + plotH - (val / 95) * plotH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    });
+  }
+
+  document.getElementById("btn-mode-hot").addEventListener("click", () => {
+    state.simMode = "hot";
+    state.simMinute = (state.readings.hot.foam.length - 1) * 5;
+    renderSimulation();
+    saveProgress();
+  });
+
+  document.getElementById("btn-mode-iced").addEventListener("click", () => {
+    state.simMode = "iced";
+    state.simMinute = (state.readings.iced.foam.length - 1) * 5;
+    renderSimulation();
+    saveProgress();
+  });
+
+  document.getElementById("btn-sim-step").addEventListener("click", () => {
+    if (state.simMinute >= 15) return;
+    state.simMinute += 5;
+    const mode = state.simMode;
+    if (mode === "hot") state.testedHot = true;
+    if (mode === "iced") state.testedIced = true;
+    MATERIALS.forEach(m => {
+      state.readings[mode][m.id][state.simMinute / 5] = computeTemp(m, mode, state.simMinute);
+    });
+    renderSimulation();
+    saveProgress();
+  });
+
+  document.getElementById("btn-sim-reset").addEventListener("click", () => {
+    state.simMinute = 0;
+    resetReadingsForMode(state.simMode);
+    renderSimulation();
+    saveProgress();
+  });
+
+  function renderCupBuilder() {
+    const wrap = document.getElementById("cup-builder-options");
+    wrap.innerHTML = "";
+    CUP_PARTS.forEach(part => {
+      const div = document.createElement("div");
+      div.className = "choice-group";
+      const btns = part.choices.map(ch => {
+        const safeVal = encodeURIComponent(ch);
+        return `<button type="button" class="opt-btn ${state.cupDesign[part.key] === ch ? "selected" : ""}" onclick="selectCupPart('${part.key}', decodeURIComponent('${safeVal}'))">${ch}</button>`;
+      }).join("");
+      div.innerHTML = `<div class="choice-title">${part.label}</div><div class="choice-options">${btns}</div>`;
+      wrap.appendChild(div);
+    });
+
+    const hasLid = state.cupDesign.safety.includes("غطاء");
+    const hasFoam = state.cupDesign.insulator.includes("رغوة");
+    const hasWool = state.cupDesign.insulator.includes("صوف");
+    const jacketFill = hasFoam ? "#fde047" : hasWool ? "#d97706" : "#cbd5e1";
+
+    document.getElementById("cup-svg-preview").innerHTML = `
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        ${hasLid ? '<rect x="30" y="14" width="70" height="12" rx="6" fill="#0f766e"/>' : ''}
+        <rect x="34" y="28" width="62" height="82" rx="14" fill="${jacketFill}" stroke="#334155" stroke-width="3"/>
+        <rect x="43" y="38" width="44" height="62" rx="8" fill="#4a2511"/>
+      </svg>
+    `;
+
+    document.getElementById("cup-spec-summary").innerHTML = `
+      <strong>مواصفات تصميمك:</strong>
+      <ul style="margin:6px 0 0; padding-right:18px;">
+        <li>${state.cupDesign.insulator}</li>
+        <li>${state.cupDesign.shape}</li>
+        <li>${state.cupDesign.safety}</li>
+        <li>${state.cupDesign.season}</li>
+      </ul>
+    `;
+  }
+
+  window.selectCupPart = function(key, val) {
+    state.cupDesign[key] = val;
+    renderCupBuilder();
+    saveProgress();
+  };
+
+  document.getElementById("short-pitch").addEventListener("input", e => {
+    state.shortPitch = e.target.value;
+    saveProgress();
+  });
+
+  function computeMetrics() {
+    let score = 0;
+    let correctCount = 0;
+    SORT_ITEMS.forEach(it => {
+      if (state.sortAnswers[it.id] === it.answer) {
+        score += 10;
+        correctCount++;
       }
-      renderTeacherDashboard();
-    };
-
-    window.openEditStudentModal = function(id) {
-      const sub = allSubmissions.find(s => s.id === id);
-      if (!sub) return;
-      targetEditId = id;
-      document.getElementById('edit-name-input').value = sub.studentName || '';
-      document.getElementById('edit-group-input').value = sub.studentGroup && sub.studentGroup !== 'غير محدد' ? sub.studentGroup : '';
-      document.getElementById('edit-student-error').style.display = 'none';
-      document.getElementById('edit-student-modal').classList.add('open');
-      setTimeout(() => document.getElementById('edit-name-input').focus(), 100);
-    };
-
-    window.closeEditStudentModal = function() {
-      targetEditId = null;
-      document.getElementById('edit-student-modal').classList.remove('open');
-    };
-
-    window.saveStudentEdit = async function() {
-      if (!targetEditId) return;
-      const newName = document.getElementById('edit-name-input').value.trim();
-      const newGroup = document.getElementById('edit-group-input').value.trim();
-      const errEl = document.getElementById('edit-student-error');
-
-      if (!newName) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'يرجى إدخال اسم الطالب.';
-        return;
+    });
+    [...S1_QUESTIONS, ...S3_QUESTIONS].forEach(q => {
+      if (state.mcqAnswers[q.id] === q.correct) {
+        score += 10;
+        correctCount++;
       }
+    });
+    if (state.testedHot) { score += 10; correctCount++; }
+    if (state.testedIced) { score += 10; correctCount++; }
 
-      if (!newGroup || isNaN(Number(newGroup)) || Number(newGroup) < 1) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'يرجى إدخال رقم مجموعة صحيح.';
-        return;
+    const totalSteps = SORT_ITEMS.length + S1_QUESTIONS.length + S3_QUESTIONS.length + 2;
+    const doneSteps =
+      Object.keys(state.sortAnswers).length +
+      Object.keys(state.mcqAnswers).length +
+      (state.testedHot ? 1 : 0) +
+      (state.testedIced ? 1 : 0);
+
+    const progress = Math.min(100, Math.round((doneSteps / totalSteps) * 100));
+    return { score, progress, correctCount, totalSteps };
+  }
+
+  let saveTimeout = null;
+  function saveProgress() {
+    const { score, progress } = computeMetrics();
+    document.getElementById("score-display").textContent = score;
+    document.getElementById("progress-display").textContent = `الإنجاز: ${progress}%`;
+    state.updatedAt = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      if (!state.studentName) return;
+      if (!state.studentKey) {
+        state.studentKey = `${state.studentName}_${state.groupName}`.replace(/[.#$/[\]\s]+/g, "_");
       }
-
-      const btn = document.getElementById('save-edit-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري الحفظ...';
-
+      const record = { ...state, score, progress };
       try {
-        if (studentsRef) {
-          await studentsRef.child(targetEditId).update({
-            studentName: newName,
-            studentGroup: String(Number(newGroup))
+        localStorage.setItem("bev_lab_" + state.studentKey, JSON.stringify(record));
+      } catch (e) {}
+      try {
+        bcChannel?.postMessage({ type: "STUDENT_UPDATE", payload: record });
+      } catch (e) {}
+
+      if (firebaseReady && db) {
+        db.ref(LAB_PATH + "/students/" + state.studentKey).set(record)
+          .then(() => {
+            document.getElementById("sync-status").textContent = `محفوظ سحابيًا (${state.updatedAt})`;
+          })
+          .catch(() => {
+            document.getElementById("sync-status").textContent = `محفوظ على الجهاز (${state.updatedAt})`;
           });
-        } else {
-          const item = allSubmissions.find(s => s.id === targetEditId);
-          if (item) {
-            item.studentName = newName;
-            item.studentGroup = String(Number(newGroup));
-          }
-          renderTeacherDashboard();
-        }
-        closeEditStudentModal();
-        showTeacherToast('تم تعديل اسم الطالب ورقم المجموعة وحفظهما بنجاح.');
-      } catch (e) {
-        console.error("Update student error:", e);
-        errEl.style.display = 'block';
-        errEl.textContent = 'تعذر حفظ التعديل، حاول مرة أخرى.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 حفظ التعديل';
+      } else {
+        document.getElementById("sync-status").textContent = `محفوظ على الجهاز (${state.updatedAt})`;
       }
-    };
+    }, 350);
+  }
 
-    window.openDeleteStudentModal = function(id) {
-      const sub = allSubmissions.find(s => s.id === id);
-      if (!sub) return;
-      targetDeleteId = id;
-      const idx = allSubmissions.findIndex(s => s.id === id);
-      const safeLabel = privacyMode ? `طالب #${idx + 1} (مجموعة ${sub.studentGroup || '—'})` : sub.studentName;
-      document.getElementById('delete-confirm-text').innerHTML =
-        `هل أنت متأكد من حذف سجل <strong>${escapeHtml(safeLabel)}</strong> نهائيًا من القائمة وقاعدة البيانات؟`;
-      document.getElementById('delete-student-modal').classList.add('open');
-    };
+  function hideGateToast() {
+    const toast = document.getElementById("gate-toast");
+    if (!toast) return;
+    clearTimeout(toast._t);
+    toast.classList.add("hidden");
+  }
 
-    window.closeDeleteStudentModal = function() {
-      targetDeleteId = null;
-      document.getElementById('delete-student-modal').classList.remove('open');
-    };
+  function showGateToast(msg, triggerEl) {
+    const toast = document.getElementById("gate-toast");
+    if (!toast) return;
+    toast.textContent = msg;
 
-    window.confirmDeleteStudent = async function() {
-      if (!targetDeleteId) return;
-      const btn = document.getElementById('confirm-delete-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري الحذف...';
-
-      try {
-        if (selectedSubmissionId === targetDeleteId) {
-          selectedSubmissionId = null;
-        }
-        if (studentsRef) {
-          await studentsRef.child(targetDeleteId).remove();
-        } else {
-          allSubmissions = allSubmissions.filter(s => s.id !== targetDeleteId);
-          renderTeacherDashboard();
-        }
-        if (allSubmissions.length === 0) {
-          document.getElementById('student-detail-pane').innerHTML = `
-            <div style="text-align: center; color: var(--text-muted); padding: 40px 16px;">
-              اختر اسم طالب من القائمة لعرض بطاقة إجاباته وجدول قياساته بالتفصيل.
-            </div>
-          `;
-        }
-        closeDeleteStudentModal();
-        showTeacherToast('تم حذف سجل الطالب بنجاح.');
-      } catch (e) {
-        console.error("Delete student error:", e);
-        showTeacherToast('حدث خطأ أثناء حذف السجل.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'نعم، احذف السجل';
+    // وضع رسالة التنبيه مباشرة أسفل الزر أو التبويب الذي ضغط عليه الطالب
+    if (triggerEl && triggerEl.classList && triggerEl.classList.contains("station-btn")) {
+      const tabsWrap = document.querySelector(".station-tabs");
+      if (tabsWrap && tabsWrap.parentNode) {
+        tabsWrap.parentNode.insertBefore(toast, tabsWrap.nextSibling);
       }
-    };
-
-    function renderStudentDetailCard() {
-      const pane = document.getElementById('student-detail-pane');
-      const idx = allSubmissions.findIndex(s => s.id === selectedSubmissionId);
-      const sub = allSubmissions[idx];
-      if (!sub) return;
-
-      let trials = [];
-      try {
-        trials = JSON.parse(sub.trialsJson || '[]');
-      } catch (e) {
-        trials = [];
+    } else if (triggerEl && triggerEl.parentElement) {
+      const actionRow = triggerEl.parentElement;
+      if (actionRow.parentNode) {
+        actionRow.parentNode.insertBefore(toast, actionRow.nextSibling);
       }
+    }
 
-      const detailName = privacyMode ? `طالب #${idx + 1}` : escapeHtml(sub.studentName);
-      const detailGroup = escapeHtml(sub.studentGroup || '—');
-      const pct = sub.isCompleted ? 100 : (Number(sub.completionPercent) || 25);
-      const isDone = pct >= 100;
-      const statusBadge = isDone
-        ? `<span class="progress-pill completed" style="font-size: 0.88rem;">✓ مكتمل بنسبة ${pct}%</span>`
-        : `<span class="progress-pill in-progress" style="font-size: 0.88rem;"><span class="pulse-dot"></span>قيد التنفيذ (${pct}%)</span>`;
+    toast.classList.remove("hidden");
+    clearTimeout(toast._t);
+    // إبقاء الرسالة مدة 6.5 ثوانٍ (ضعف المدة السابقة)
+    toast._t = setTimeout(() => toast.classList.add("hidden"), 6500);
+  }
 
-      const notYet = `<span style="color: #94a3b8; font-style: italic;">لم يُجب الطالب على هذا الجزء بعد...</span>`;
+  window.tryGoStation = function(st, triggerEl) {
+    const idx = Number(st.replace("s", ""));
+    if (idx > sessionState.maxStage) {
+      showGateToast(`🔒 ${STAGE_NAMES[idx]} مغلقة حاليًا؛ أكمل نشاطك وانتظر إذن المعلم للانتقال.`, triggerEl);
+      return;
+    }
+    hideGateToast();
+    state.activeStation = st;
+    state.currentStageLabel = STAGE_NAMES[idx] || STAGE_NAMES[1];
+    ["s1", "s2", "s3", "s4"].forEach(id => {
+      document.getElementById("station-" + id).classList.toggle("hidden", id !== st);
+    });
+    document.querySelectorAll(".station-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.station === st);
+    });
+    if (st === "s2") drawChart();
+    saveProgress();
+  };
 
-      pane.innerHTML = `
-        <div style="border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <h3 style="color: var(--primary-dark); font-size: 1.3rem;">👨‍🔬 ${detailName}</h3>
-              <span class="group-badge" style="font-size: 0.85rem;">مجموعة ${detailGroup}</span>
-              ${statusBadge}
-            </div>
-            <span style="font-size: 0.83rem; color: var(--text-muted); display: block; margin-top: 4px;">
-              المرحلة الحالية: ${escapeHtml(sub.currentStepLabel || 'في المختبر')} | آخر تحديث: ${escapeHtml(sub.lastUpdated || sub.submittedAt || '')}
-            </span>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="openEditStudentModal('${sub.id}')">✏️ تعديل البيانات</button>
-            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem; color: var(--error); border-color: #fca5a5;" onclick="openDeleteStudentModal('${sub.id}')">🗑️ حذف</button>
-          </div>
-        </div>
+  document.querySelectorAll(".station-btn").forEach(btn => {
+    btn.addEventListener("click", () => tryGoStation(btn.dataset.station, btn));
+  });
 
-        <div style="margin-bottom: 16px;">
-          <strong style="color: var(--primary-dark);">1. الفرضية العلمية وتبريرها:</strong>
-          <div style="background: #f8fafc; padding: 10px 14px; border-radius: 10px; margin-top: 4px; border: 1px solid var(--border);">
-            <div><strong>الفرضية:</strong> ${sub.hypothesisChoice ? escapeHtml(sub.hypothesisChoice) : notYet}</div>
-            <div style="margin-top: 4px;"><strong>التبرير:</strong> ${sub.hypothesisReason ? escapeHtml(sub.hypothesisReason) : notYet}</div>
-          </div>
-        </div>
+  function renderStudentSummaryScreen() {
+    const { score, progress, correctCount, totalSteps } = computeMetrics();
+    document.getElementById("sum-student-meta").textContent =
+      `الطالب: ${state.studentName} | المجموعة: ${state.groupName}`;
+    document.getElementById("sum-progress").textContent = progress + "%";
+    document.getElementById("sum-score").textContent = score;
+    document.getElementById("sum-correct-count").textContent = `${correctCount} / ${totalSteps}`;
 
-        <div style="margin-bottom: 16px;">
-          <strong style="color: var(--primary-dark);">2. جدول المحاولات التجريبية (${trials.length} / 3 محاولات):</strong>
-          ${trials.length > 0 ? `
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>نوع السكر</th>
-                <th>الحرارة</th>
-                <th>التحريك</th>
-                <th>الزمن</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${trials.map(t => `
-                <tr>
-                  <td>${t.num}</td>
-                  <td>${escapeHtml(t.size)}</td>
-                  <td>${escapeHtml(t.temp)}</td>
-                  <td>${escapeHtml(t.stir)}</td>
-                  <td><strong>${t.seconds} ث</strong></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-          ` : `<p style="background: #f8fafc; padding: 10px 14px; border-radius: 10px; margin-top: 4px; border: 1px solid var(--border);">${notYet}</p>`}
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <strong style="color: var(--primary-dark);">3. تحديد متغيرات الاختبار العادل:</strong>
-          <ul style="background: #f8fafc; padding: 10px 26px; border-radius: 10px; margin-top: 4px; border: 1px solid var(--border);">
-            <li><strong>المتغير المستقل:</strong> ${sub.independentVar ? escapeHtml(sub.independentVar) : notYet}</li>
-            <li><strong>المتغير التابع:</strong> ${sub.dependentVar ? escapeHtml(sub.dependentVar) : notYet}</li>
-            <li><strong>المتغيرات الثابتة:</strong> ${sub.controlledVar ? escapeHtml(sub.controlledVar) : notYet}</li>
-          </ul>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <strong style="color: var(--primary-dark);">4. إجابة التفكير العميق (التبلور والمحلول فوق المشبع):</strong>
-          <p style="background: #f8fafc; padding: 10px 14px; border-radius: 10px; margin-top: 4px; border: 1px solid var(--border);">
-            ${sub.crystallizationAnswer ? escapeHtml(sub.crystallizationAnswer) : notYet}
-          </p>
-        </div>
-
-        <div>
-          <strong style="color: var(--primary-dark);">5. التوصية لمالك المقهى (لعب الأدوار):</strong>
-          <p style="background: #f0fdfa; padding: 10px 14px; border-radius: 10px; margin-top: 4px; border: 1px solid #99f6e4;">
-            ${sub.ownerPitch ? escapeHtml(sub.ownerPitch) : notYet}
-          </p>
+    const list = document.getElementById("sum-details-list");
+    const allQs = [...S1_QUESTIONS, ...S3_QUESTIONS];
+    list.innerHTML = allQs.map(q => {
+      const picked = state.mcqAnswers[q.id];
+      const isOk = picked === q.correct;
+      const ansText = picked !== undefined ? q.options[picked] : "لم يُجب";
+      return `
+        <div class="feedback-pill ${isOk ? "fb-ok" : "fb-bad"}" style="margin:0;">
+          <strong>${q.title}</strong><br/>
+          إجابتك: ${ansText} ${isOk ? "✓" : `(الصحيح: ${q.options[q.correct]})`}
         </div>
       `;
-    }
+    }).join("");
+  }
 
-    window.exportToCSV = function() {
-      if (allSubmissions.length === 0) {
-        showTeacherToast('لا توجد بيانات لتصديرها بعد.');
-        return;
+  let prevMaxStage = sessionState.maxStage;
+  function applySessionStateToUI() {
+    // تحديث أزرار وشارات لوحة المعلم
+    const paceStatusEl = document.getElementById("pace-status-label");
+    const paceStageEl = document.getElementById("pace-stage-label");
+    const btnStart = document.getElementById("btn-session-start");
+    const btnNext = document.getElementById("btn-session-next");
+    const btnEnd = document.getElementById("btn-session-end");
+
+    if (paceStatusEl) {
+      if (sessionState.status === "waiting") {
+        paceStatusEl.textContent = "حالة الجلسة: بانتظار بدء المعلم";
+        paceStatusEl.style.background = "#fef3c7";
+        paceStatusEl.style.color = "#92400e";
+        btnStart.disabled = false;
+        btnNext.disabled = true;
+        btnEnd.disabled = true;
+      } else if (sessionState.status === "active") {
+        paceStatusEl.textContent = "حالة الجلسة: النشاط مفعّل للطلاب";
+        paceStatusEl.style.background = "#dcfce7";
+        paceStatusEl.style.color = "#166534";
+        btnStart.disabled = true;
+        btnNext.disabled = sessionState.maxStage >= TOTAL_STAGES;
+        btnEnd.disabled = false;
+      } else {
+        paceStatusEl.textContent = "حالة الجلسة: منتهية (معروض ملخص الطالب)";
+        paceStatusEl.style.background = "#fee2e2";
+        paceStatusEl.style.color = "#b91c1c";
+        btnStart.disabled = false;
+        btnNext.disabled = true;
+        btnEnd.disabled = true;
       }
-      const headers = ['اسم الطالب', 'رقم المجموعة', 'نسبة الإنجاز %', 'حالة الإنجاز', 'آخر تحديث', 'الفرضية', 'التبرير', 'أسرع زمن (ث)', 'المتغير المستقل', 'المتغير التابع', 'المتغيرات الثابتة', 'تفسير التبلور والتشبع', 'التوصية لمالك المقهى'];
-      const rows = allSubmissions.map(s => {
-        const pct = s.isCompleted ? 100 : (Number(s.completionPercent) || 25);
-        const statusText = pct >= 100 ? 'مكتمل' : 'قيد التنفيذ';
-        return [
-          s.studentName, s.studentGroup, pct + '%', statusText, s.lastUpdated || s.submittedAt, s.hypothesisChoice, s.hypothesisReason,
-          s.fastestTime || '—', s.independentVar, s.dependentVar, s.controlledVar,
-          s.crystallizationAnswer, s.ownerPitch
-        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
-      });
+      paceStageEl.textContent = `المحطة المفتوحة: ${sessionState.maxStage} من ${TOTAL_STAGES}`;
+      btnNext.textContent = sessionState.maxStage < TOTAL_STAGES
+        ? `⏭️ فتح النشاط التالي (${sessionState.maxStage + 1})`
+        : "✓ جميع المحطات مفتوحة";
+    }
 
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'نتائج_مختبر_الذوبان_السريع.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showTeacherToast('تم تنزيل ملف النتائج بصيغة CSV بنجاح.');
-    };
+    // تحديث تبويبات الطالب حسب المحطات المسموح بها
+    document.getElementById("allowed-stage-badge").textContent =
+      `المتاح حاليًا: المحطة ${sessionState.maxStage} من ${TOTAL_STAGES}`;
 
-    window.copyReportToClipboard = function() {
-      if (allSubmissions.length === 0) {
-        showTeacherToast('لا توجد بيانات لنسخها بعد.');
-        return;
+    document.querySelectorAll(".station-btn").forEach(btn => {
+      const idx = Number(btn.dataset.idx);
+      const unlocked = idx <= sessionState.maxStage;
+      btn.classList.toggle("locked", !unlocked);
+      const titleSpan = btn.querySelector(".tab-title");
+      const subSmall = btn.querySelector("small");
+      if (unlocked) {
+        titleSpan.textContent = STAGE_NAMES[idx];
+        subSmall.textContent = idx === sessionState.maxStage ? "متاح الآن للتفاعل" : "متاح للمراجعة والاستكمال";
+      } else {
+        titleSpan.textContent = `🔒 ${STAGE_NAMES[idx]}`;
+        subSmall.textContent = "بانتظار إذن المعلم للانتقال";
       }
-      const text = allSubmissions.map((s, idx) =>
-        `${idx + 1}. الطالب: ${s.studentName} (مجموعة ${s.studentGroup || '—'})\n` +
-        `   - الفرضية: ${s.hypothesisChoice}\n` +
-        `   - أسرع زمن ذوبان: ${s.fastestTime} ثانية\n` +
-        `   - المتغير المستقل: ${s.independentVar} | التابع: ${s.dependentVar}\n` +
-        `   - تفسير التبلور: ${s.crystallizationAnswer}\n` +
-        `   - التوصية لمالك المقهى: ${s.ownerPitch}\n`
-      ).join('\n------------------------\n');
+    });
 
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showTeacherToast('تم نسخ تقرير جميع الطلاب إلى الحافظة بنجاح!');
+    // إذا كان المعلم في لوحته لا نغير شاشته الرئيسية
+    const teacherOpen = !document.getElementById("teacher-dashboard").classList.contains("hidden");
+    if (teacherOpen || !state.studentName) return;
+
+    document.getElementById("welcome-screen").classList.add("hidden");
+
+    if (sessionState.status === "waiting") {
+      document.getElementById("activity-main").classList.add("hidden");
+      document.getElementById("student-summary-screen").classList.add("hidden");
+      document.getElementById("lobby-screen").classList.remove("hidden");
+      document.getElementById("lobby-student-label").textContent =
+        `${state.studentName} — مجموعة ${state.groupName}`;
+    } else if (sessionState.status === "ended") {
+      document.getElementById("lobby-screen").classList.add("hidden");
+      document.getElementById("activity-main").classList.add("hidden");
+      document.getElementById("student-summary-screen").classList.remove("hidden");
+      renderStudentSummaryScreen();
+    } else {
+      // active
+      const wasInLobby = !document.getElementById("lobby-screen").classList.contains("hidden");
+      document.getElementById("lobby-screen").classList.add("hidden");
+      document.getElementById("student-summary-screen").classList.add("hidden");
+      document.getElementById("activity-main").classList.remove("hidden");
+
+      if (sessionState.maxStage > prevMaxStage) {
+        hideGateToast();
+      }
+
+      // إذا فتح المعلم محطة جديدة أو انتقل الطالب من شاشة الانتظار أو دخل متأخرًا، نفتح المحطة المفعّلة حاليًا
+      const currentIdx = Number((state.activeStation || "s1").replace("s", ""));
+      if (wasInLobby || sessionState.maxStage > prevMaxStage || currentIdx > sessionState.maxStage) {
+        tryGoStation("s" + sessionState.maxStage);
+      } else {
+        tryGoStation(state.activeStation || ("s" + sessionState.maxStage));
+      }
+    }
+    prevMaxStage = sessionState.maxStage;
+  }
+
+  document.getElementById("btn-finish-all").addEventListener("click", () => {
+    state.completed = true;
+    saveProgress();
+    document.getElementById("final-banner").classList.remove("hidden");
+  });
+
+  document.getElementById("btn-hero-start").addEventListener("click", () => {
+    document.getElementById("stu-login-error").classList.add("hidden");
+    document.getElementById("student-login-modal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("stu-name-input").focus(), 50);
+  });
+
+  document.getElementById("btn-cancel-login").addEventListener("click", () => {
+    document.getElementById("student-login-modal").classList.add("hidden");
+  });
+
+  function hydrateStudentFromPrevious(record) {
+    state = Object.assign(getFreshStudentState(), record);
+    if (!state.readings || !state.readings.hot) resetReadingsForMode("hot");
+    if (!state.readings || !state.readings.iced) resetReadingsForMode("iced");
+    document.getElementById("short-pitch").value = state.shortPitch || "";
+    renderRankList();
+    renderSortList();
+    renderMCQGroup("s1-mcq-container", S1_QUESTIONS);
+    renderMCQGroup("s3-mcq-container", S3_QUESTIONS);
+    renderSimulation();
+    renderCupBuilder();
+  }
+
+  document.getElementById("btn-confirm-login").addEventListener("click", () => {
+    const name = document.getElementById("stu-name-input").value.trim();
+    const grp = document.getElementById("stu-group-input").value.trim();
+    if (!name) {
+      document.getElementById("stu-login-error").classList.remove("hidden");
+      return;
+    }
+    const cleanGroup = grp || "1";
+    const key = `${name}_${cleanGroup}`.replace(/[.#$/[\]\s]+/g, "_");
+
+    // استعادة التقدم السابق إذا دخل الطالب بنفس الاسم والمجموعة بعد انقطاع أو تحديث الصفحة
+    let existing = cloudStudents[key] || null;
+    if (!existing) {
+      try {
+        const localSaved = JSON.parse(localStorage.getItem("bev_lab_" + key));
+        if (localSaved && localSaved.studentName) existing = localSaved;
+      } catch (e) {}
+    }
+
+    if (existing) {
+      hydrateStudentFromPrevious(existing);
+    } else {
+      state = getFreshStudentState();
+      renderRankList();
+      renderSortList();
+      renderMCQGroup("s1-mcq-container", S1_QUESTIONS);
+      renderMCQGroup("s3-mcq-container", S3_QUESTIONS);
+      renderSimulation();
+      renderCupBuilder();
+    }
+
+    state.studentName = name;
+    state.groupName = cleanGroup;
+    state.studentKey = key;
+    // عند دخول طالب جديد يبدأ من المحطة المفتوحة حاليًا لدى الصف
+    if (!existing) {
+      state.activeStation = "s" + sessionState.maxStage;
+      state.currentStageLabel = STAGE_NAMES[sessionState.maxStage] || STAGE_NAMES[1];
+    }
+
+    document.getElementById("student-login-modal").classList.add("hidden");
+    document.getElementById("header-student-info").classList.remove("hidden");
+    document.getElementById("student-badge").textContent = `${state.studentName} — ${state.groupName}`;
+    saveProgress();
+    applySessionStateToUI();
+  });
+
+  /* ========== أزرار تحكم المعلم بالجلسة (بدء / التالي / إنهاء / حصة جديدة) ========== */
+  document.getElementById("btn-session-start").addEventListener("click", () => {
+    persistSessionState({ status: "active", maxStage: Math.max(1, sessionState.maxStage) });
+  });
+
+  document.getElementById("btn-session-next").addEventListener("click", () => {
+    if (sessionState.maxStage < TOTAL_STAGES) {
+      persistSessionState({ status: "active", maxStage: sessionState.maxStage + 1 });
+    }
+  });
+
+  document.getElementById("btn-session-end").addEventListener("click", () => {
+    if (!confirm("هل تريد إنهاء النشاط وإظهار ملخص النتائج لجميع الطلاب؟")) return;
+    persistSessionState({ status: "ended" });
+  });
+
+  document.getElementById("btn-session-new").addEventListener("click", () => {
+    if (!confirm("بدء حصة جديدة سيُفرغ قائمة طلاب الجلسة الحالية ويعيد النشاط لوضع الانتظار. هل تأكدت من تصدير النتائج؟")) return;
+    cloudStudents = {};
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("bev_lab_") && k !== "bev_lab_teacher_pass" && k !== "bev_lab_session_control") toRemove.push(k);
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+
+    if (firebaseReady && db) {
+      db.ref(LAB_PATH + "/students").remove().catch(() => {});
+    }
+    selectedStudentKey = "";
+    const newSessionPayload = {
+      sessionId: "session_" + Date.now(),
+      status: "waiting",
+      maxStage: 1,
+      updatedAtTs: Date.now()
     };
+    try {
+      bcChannel?.postMessage({ type: "SESSION_RESET", payload: newSessionPayload });
+    } catch (e) {}
+    persistSessionState(newSessionPayload);
+    renderTeacherDashboard();
+  });
 
-    function showTeacherToast(msg) {
-      const el = document.getElementById('teacher-toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 3500);
+  /* ========== لوحة المعلم الثابتة المطابقة للصورة المرجعية ========== */
+  let hideNames = false;
+  let activeStatusFilter = "all";
+  let selectedStudentKey = "";
+
+  document.getElementById("stealth-teacher-btn").addEventListener("click", () => {
+    document.getElementById("teacher-pass-input").value = "";
+    document.getElementById("teacher-pass-error").classList.add("hidden");
+    document.getElementById("teacher-pass-modal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("teacher-pass-input").focus(), 50);
+  });
+
+  document.getElementById("btn-cancel-tpass").addEventListener("click", () => {
+    document.getElementById("teacher-pass-modal").classList.add("hidden");
+  });
+
+  function tryOpenTeacher() {
+    const val = document.getElementById("teacher-pass-input").value.trim();
+    if (val !== teacherPass) {
+      document.getElementById("teacher-pass-error").classList.remove("hidden");
+      return;
+    }
+    document.getElementById("teacher-pass-modal").classList.add("hidden");
+    document.getElementById("student-login-modal").classList.add("hidden");
+    document.getElementById("welcome-screen").classList.add("hidden");
+    document.getElementById("lobby-screen").classList.add("hidden");
+    document.getElementById("student-summary-screen").classList.add("hidden");
+    document.getElementById("activity-main").classList.add("hidden");
+    document.getElementById("teacher-dashboard").classList.remove("hidden");
+    applySessionStateToUI();
+    renderTeacherDashboard();
+  }
+
+  document.getElementById("btn-confirm-tpass").addEventListener("click", tryOpenTeacher);
+  document.getElementById("teacher-pass-input").addEventListener("keydown", e => {
+    if (e.key === "Enter") tryOpenTeacher();
+  });
+
+  document.getElementById("btn-change-pass").addEventListener("click", () => {
+    document.getElementById("new-pass-input").value = teacherPass;
+    document.getElementById("change-pass-modal").classList.remove("hidden");
+  });
+
+  document.getElementById("btn-cancel-cpass").addEventListener("click", () => {
+    document.getElementById("change-pass-modal").classList.add("hidden");
+  });
+
+  document.getElementById("btn-save-cpass").addEventListener("click", () => {
+    const np = document.getElementById("new-pass-input").value.trim();
+    if (!np) return;
+    teacherPass = np;
+    localStorage.setItem("bev_lab_teacher_pass", teacherPass);
+    document.getElementById("change-pass-modal").classList.add("hidden");
+  });
+
+  document.getElementById("btn-exit-teacher").addEventListener("click", () => {
+    document.getElementById("teacher-dashboard").classList.add("hidden");
+    if (state.studentName) {
+      applySessionStateToUI();
+    } else {
+      document.getElementById("welcome-screen").classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("btn-toggle-names").addEventListener("click", () => {
+    hideNames = !hideNames;
+    document.getElementById("btn-toggle-names").textContent = hideNames ? "👁️ وضع الخصوصية: مفعل" : "👁️ وضع الخصوصية: متوقف";
+    renderTeacherDashboard();
+  });
+
+  document.querySelectorAll(".filter-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      activeStatusFilter = chip.dataset.status;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderTeacherDashboard();
+    });
+  });
+
+  document.getElementById("filter-group").addEventListener("change", renderTeacherDashboard);
+  document.getElementById("filter-search").addEventListener("input", renderTeacherDashboard);
+
+  function collectAllStudentRecords() {
+    const merged = {};
+    Object.entries(cloudStudents).forEach(([k, v]) => {
+      if (v && v.studentName) merged[k] = Object.assign({ studentKey: k }, v);
+    });
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("bev_lab_") && k !== "bev_lab_teacher_pass" && k !== "bev_lab_session_control") {
+          const item = JSON.parse(localStorage.getItem(k));
+          const keyId = k.replace("bev_lab_", "");
+          if (item && item.studentName && !merged[keyId]) {
+            merged[keyId] = Object.assign({ studentKey: keyId }, item);
+          }
+        }
+      }
+    } catch (e) {}
+    return Object.values(merged);
+  }
+
+  function updateGroupFilterDropdown(allRecords) {
+    const sel = document.getElementById("filter-group");
+    const current = sel.value;
+    const groups = Array.from(new Set(allRecords.map(r => String(r.groupName || "").trim()).filter(Boolean))).sort();
+    sel.innerHTML = `<option value="all">جميع المجموعات (${groups.length})</option>` +
+      groups.map(g => `<option value="${g}">المجموعة ${g}</option>`).join("");
+    if (groups.includes(current)) sel.value = current;
+  }
+
+  function isStudentCompleted(st) {
+    return Boolean(st.completed || (st.progress ?? 0) >= 100);
+  }
+
+  function formatRankedNames(rankedIds) {
+    if (!Array.isArray(rankedIds) || !rankedIds.length) return "—";
+    return rankedIds
+      .map((id, i) => `${i + 1}. ${(MATERIALS.find(m => m.id === id)?.name || id)}`)
+      .join(" ← ");
+  }
+
+  function renderStudentDetailPane(st, displayIdx) {
+    const pane = document.getElementById("student-detail-pane");
+    if (!st) {
+      pane.innerHTML = `<div style="color:#64748b; text-align:center; padding:32px;">لا توجد بيانات طلاب مطابقة للتصفية الحالية.</div>`;
+      return;
+    }
+    const done = isStudentCompleted(st);
+    const prog = st.progress ?? 0;
+    const displayName = hideNames ? `طالب #${displayIdx + 1}` : (st.studentName || "—");
+    const safeKey = encodeURIComponent(st.studentKey || "");
+    const modes = [];
+    if (st.testedHot) modes.push("قهوة ساخنة (85°C)");
+    if (st.testedIced) modes.push("قهوة مثلجة (4°C)");
+
+    pane.innerHTML = `
+      <div class="sd-top-bar">
+        <div>
+          <div class="sd-identity">
+            <span class="sd-name">${displayName}</span>
+            <span class="group-tag">مجموعة ${st.groupName || "—"}</span>
+            <span class="${done ? "pill-done" : "pill-prog"}">${done ? `مكتمل (${prog}%)` : `قيد التنفيذ (${prog}%)`}</span>
+          </div>
+          <div class="sd-meta">
+            المرحلة الحالية: ${st.currentStageLabel || "المحطة ١"} | آخر تحديث: ${st.updatedAt || "—"} | النقاط: <strong>${st.score ?? 0}</strong>
+          </div>
+        </div>
+        <div class="sd-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openEditStudent('${safeKey}')">✏️ تعديل البيانات</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudentRecord('${safeKey}')">🗑️ حذف</button>
+        </div>
+      </div>
+
+      <div class="sd-section">
+        <div class="sd-sec-title">١. ترتيب المواد العازلة ومحاكاة الساخن والمثلج:</div>
+        <div class="sd-answer-box">
+          <strong>ترتيب العزل:</strong> ${formatRankedNames(st.rankedIds)}<br/>
+          <strong>الأنماط المختبرة:</strong> ${modes.length ? modes.join(" + ") : "لم يبدأ المحاكاة بعد"}
+        </div>
+      </div>
+
+      <div class="sd-section">
+        <div class="sd-sec-title">٢. مواصفات الفنجان المثالي وجملة المقهى:</div>
+        <div class="sd-answer-box">
+          <strong>العازل:</strong> ${st.cupDesign?.insulator || "—"}<br/>
+          <strong>الشكل والأمان:</strong> ${st.cupDesign?.shape || "—"} | ${st.cupDesign?.safety || "—"}<br/>
+          <strong>جملة المقهى:</strong> ${st.shortPitch || "—"}
+        </div>
+      </div>
+    `;
+  }
+
+  window.selectRosterStudent = function(encodedKey) {
+    selectedStudentKey = decodeURIComponent(encodedKey);
+    renderTeacherDashboard();
+  };
+
+  function renderTeacherDashboard() {
+    const allList = collectAllStudentRecords();
+    updateGroupFilterDropdown(allList);
+
+    const completedCount = allList.filter(isStudentCompleted).length;
+    const inProgressCount = allList.length - completedCount;
+    const avg = allList.length
+      ? Math.round(allList.reduce((s, x) => s + (x.progress || 0), 0) / allList.length)
+      : 0;
+
+    document.getElementById("t-total-students").textContent = allList.length;
+    document.getElementById("t-completed-count").textContent = completedCount;
+    document.getElementById("t-inprogress-count").textContent = inProgressCount;
+    document.getElementById("t-avg-progress").textContent = avg + "%";
+    document.getElementById("roster-count-badge").textContent = `( ${allList.length} )`;
+    document.getElementById("td-sync-label").textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-SA")}`;
+
+    const qSearch = document.getElementById("filter-search").value.trim().toLowerCase();
+    const qGroup = document.getElementById("filter-group").value;
+
+    const filtered = allList.filter(st => {
+      const done = isStudentCompleted(st);
+      if (activeStatusFilter === "completed" && !done) return false;
+      if (activeStatusFilter === "inprogress" && done) return false;
+      if (qGroup !== "all" && String(st.groupName || "").trim() !== qGroup) return false;
+      if (qSearch && !(st.studentName || "").toLowerCase().includes(qSearch)) return false;
+      return true;
+    });
+
+    if (!filtered.some(x => x.studentKey === selectedStudentKey)) {
+      selectedStudentKey = filtered[0]?.studentKey || "";
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    const rosterEl = document.getElementById("roster-list");
+    rosterEl.innerHTML = "";
+
+    if (!filtered.length) {
+      rosterEl.innerHTML = `<div style="color:#64748b; text-align:center; padding:18px; font-size:0.88rem;">لا توجد نتائج مطابقة</div>`;
+      renderStudentDetailPane(null, 0);
+      return;
     }
 
-    updateBeakerVisuals();
-    attachLiveStudentListeners();
-    initCloud();
-  </script>
+    filtered.forEach((st, idx) => {
+      const done = isStudentCompleted(st);
+      const prog = st.progress ?? 0;
+      const isSelected = st.studentKey === selectedStudentKey;
+      const safeKey = encodeURIComponent(st.studentKey || "");
+      const displayName = hideNames ? `طالب #${idx + 1}` : (st.studentName || "—");
+
+      const item = document.createElement("div");
+      item.className = `roster-item ${isSelected ? "selected" : ""}`;
+      item.onclick = () => selectRosterStudent(safeKey);
+      item.innerHTML = `
+        <div class="roster-item-top">
+          <div>
+            <div class="roster-name">${displayName}</div>
+            <span class="group-tag" style="margin-top:4px; display:inline-block;">مجموعة ${st.groupName || "—"}</span>
+          </div>
+          <div class="roster-mini-btns" onclick="event.stopPropagation()">
+            <button type="button" class="icon-mini-btn" onclick="deleteStudentRecord('${safeKey}')" title="حذف">🗑️</button>
+            <button type="button" class="icon-mini-btn" onclick="openEditStudent('${safeKey}')" title="تعديل">✏️</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <span class="${done ? "pill-done" : "pill-prog"}">${done ? `● مكتمل (${prog}%)` : `● ${prog}% قيد التنفيذ`}</span>
+        </div>
+        <div class="roster-sub-meta">
+          ${st.currentStageLabel || "المحطة ١"} • ${st.updatedAt || "—"}
+        </div>
+      `;
+      rosterEl.appendChild(item);
+    });
+
+    const activeIdx = filtered.findIndex(x => x.studentKey === selectedStudentKey);
+    renderStudentDetailPane(filtered[activeIdx] || filtered[0], Math.max(0, activeIdx));
+  }
+
+  window.openEditStudent = function(encodedKey) {
+    const key = decodeURIComponent(encodedKey);
+    const all = collectAllStudentRecords();
+    const target = all.find(x => x.studentKey === key);
+    if (!target) return;
+    document.getElementById("edit-student-key").value = key;
+    document.getElementById("edit-student-name").value = target.studentName || "";
+    document.getElementById("edit-student-group").value = target.groupName || "";
+    document.getElementById("edit-student-modal").classList.remove("hidden");
+  };
+
+  document.getElementById("btn-cancel-edit").addEventListener("click", () => {
+    document.getElementById("edit-student-modal").classList.add("hidden");
+  });
+
+  document.getElementById("btn-save-edit").addEventListener("click", () => {
+    const key = document.getElementById("edit-student-key").value;
+    const newName = document.getElementById("edit-student-name").value.trim();
+    const newGroup = document.getElementById("edit-student-group").value.trim();
+    if (!newName) return;
+
+    const all = collectAllStudentRecords();
+    const target = all.find(x => x.studentKey === key);
+    if (target) {
+      target.studentName = newName;
+      target.groupName = newGroup || "1";
+      try {
+        localStorage.setItem("bev_lab_" + key, JSON.stringify(target));
+      } catch (e) {}
+      if (firebaseReady && db) {
+        db.ref(LAB_PATH + "/students/" + key).update({
+          studentName: target.studentName,
+          groupName: target.groupName
+        }).catch(() => {});
+      }
+      if (state.studentKey === key) {
+        state.studentName = target.studentName;
+        state.groupName = target.groupName;
+        document.getElementById("student-badge").textContent = `${state.studentName} — ${state.groupName}`;
+      }
+    }
+    document.getElementById("edit-student-modal").classList.add("hidden");
+    renderTeacherDashboard();
+  });
+
+  window.deleteStudentRecord = function(encodedKey) {
+    const key = decodeURIComponent(encodedKey);
+    if (!confirm("هل تريد حذف سجل هذا الطالب نهائيًا؟")) return;
+    try {
+      localStorage.removeItem("bev_lab_" + key);
+    } catch (e) {}
+    delete cloudStudents[key];
+    if (firebaseReady && db) {
+      db.ref(LAB_PATH + "/students/" + key).remove().catch(() => {});
+    }
+    renderTeacherDashboard();
+  };
+
+  document.getElementById("btn-copy-report").addEventListener("click", () => {
+    const list = collectAllStudentRecords();
+    const lines = list.map(st =>
+      `${st.studentName} | مجموعة ${st.groupName} | الإنجاز: ${st.progress ?? 0}% | النقاط: ${st.score ?? 0}`
+    );
+    const txt = "تقرير النشاط التفاعلي:\n" + (lines.join("\n") || "لا توجد بيانات");
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    alert("تم نسخ التقرير إلى الحافظة.");
+  });
+
+  document.getElementById("btn-export-csv").addEventListener("click", () => {
+    const list = collectAllStudentRecords();
+    const rows = [
+      ["اسم الطالب", "رقم المجموعة", "الحالة", "الإنجاز %", "النقاط", "اختبر الساخن", "اختبر المثلج", "عزل الفنجان", "أمان الفنجان", "جملة المقهى"]
+    ];
+    list.forEach(st => {
+      rows.push([
+        st.studentName || "",
+        st.groupName || "",
+        isStudentCompleted(st) ? "مكتمل" : "قيد التنفيذ",
+        st.progress ?? 0,
+        st.score ?? 0,
+        st.testedHot ? "نعم" : "لا",
+        st.testedIced ? "نعم" : "لا",
+        st.cupDesign?.insulator || "",
+        st.cupDesign?.safety || "",
+        (st.shortPitch || "").replace(/"/g, '""')
+      ]);
+    });
+    const csv = "\uFEFF" + rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "activity_results.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  renderRankList();
+  renderSortList();
+  renderMCQGroup("s1-mcq-container", S1_QUESTIONS);
+  renderMCQGroup("s3-mcq-container", S3_QUESTIONS);
+  renderSimulation();
+  renderCupBuilder();
+  applySessionStateToUI();
+</script>
 </body>
 </html>
